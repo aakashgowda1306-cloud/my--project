@@ -77,7 +77,7 @@ for tb in (T_CH3, T_CH2, T_CH1, T_FIN):
 tick_m = int(0.03 * SR); tt = np.arange(tick_m) / SR
 tick = np.sin(2 * np.pi * 2900 * tt) * np.exp(-tt * 260) + np.sin(2 * np.pi * 1700 * tt) * np.exp(-tt * 180) * 0.6
 k = 0
-for tk in np.arange(T_CH3 + 0.6, T_FIN - 0.4, 0.5):
+for tk in np.arange(T_CH3 + 0.5, T_FIN - 0.4, 0.5):  # on the score's 60 BPM beat grid
     i0 = int(tk * SR); g = 0.06 if k % 2 == 0 else 0.035
     (L if k % 2 == 0 else R)[i0:i0 + tick_m] += tick * g
     (R if k % 2 == 0 else L)[i0:i0 + tick_m] += tick * g * 0.5
