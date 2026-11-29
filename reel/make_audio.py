@@ -36,7 +36,8 @@ for f, amp in ((55.0, 0.30), (55.4, 0.22), (82.4, 0.16), (110.0, 0.10), (164.8, 
     drone += amp * np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28))
 drone *= 0.75 + 0.25 * np.sin(2 * np.pi * 0.13 * t)
 drone *= np.clip(t / 2.5, 0, 1)
-L += drone * 0.32; R += drone * 0.32
+DRONE = 0.0 if '--no-drone' in sys.argv else 0.32  # drop the drone under a song in another key
+L += drone * DRONE; R += drone * DRONE
 
 # --- wind / water air bed ---------------------------------------------
 for ch, seed in ((L, 10), (R, 11)):
@@ -109,5 +110,6 @@ master = np.clip(t / 0.4, 0, 1) * np.clip((DUR - t) / 0.9, 0, 1)
 st = np.stack([L, R], 1) * master[:, None]
 st = np.tanh(st * 1.4)
 st /= np.max(np.abs(st)) / 0.89
-wavfile.write(sys.argv[1] if len(sys.argv) > 1 else "reel_audio.wav", SR, (st * 32767).astype(np.int16))
+OUT = [a for a in sys.argv[1:] if not a.startswith("--")]
+wavfile.write(OUT[0] if OUT else "reel_audio.wav", SR, (st * 32767).astype(np.int16))
 print("audio ok")

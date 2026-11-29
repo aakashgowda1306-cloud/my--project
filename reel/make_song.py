@@ -150,6 +150,15 @@ for k, (note, vel) in enumerate((("E5", 0.62), ("C5", 0.52), ("B4", 0.50), ("A4"
 add(L, R, TF + 0.5 + 3 * 0.75, piano(hz("E4"), 0.35, fin_len - 2.5), -0.2)
 
 
+# ---- piano accents as each image comes up ------------------------------
+ACCENTS = {2.2: ("A4", "C5", "E5", "A5"), 6.2: ("F4", "A4", "C5", "F5"),
+           10.2: ("C5", "E5", "G5", "C6"), 14.2: ("A4", "B4", "E5", "A5")}
+for ta, notes in ACCENTS.items():
+    for j, nn in enumerate(notes):
+        # slight strum, bright velocity, spread across the stereo field
+        add(L, R, ta + 0.012 * j, piano(hz(nn), 0.78, 3.5), -0.45 + 0.3 * j)
+
+
 # ---- reverb (Schroeder: parallel combs + series allpasses) -------------
 def schroeder(x, seed_off=0):
     combs = [(1557, 0.80), (1617, 0.79), (1491, 0.81), (1422, 0.80), (1277, 0.78), (1356, 0.79)]
@@ -173,7 +182,9 @@ R = R * 0.78 + wetR * 0.55
 
 tt = np.arange(n) / SR
 master = np.clip(tt / 0.15, 0, 1) * np.clip((DUR - tt) / 1.0, 0, 1)
-song = np.stack([L, R], 1) * master[:, None]
+from reveal_automation import reveal_envelope
+gain, _ = reveal_envelope(n, SR)
+song = np.stack([L, R], 1) * (master * gain)[:, None]
 song /= np.max(np.abs(song)) / 0.8
 wavfile.write(sys.argv[1], SR, (song * 32767).astype(np.int16))
 print("song ok")
