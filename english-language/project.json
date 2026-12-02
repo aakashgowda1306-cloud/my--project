@@ -99,8 +99,8 @@
           "animations": [
             {
               "type": "write",
-              "start": 2.8,
-              "duration": 1.5
+              "start": 0.71,
+              "duration": 1.64
             }
           ]
         }
@@ -188,8 +188,8 @@
           "animations": [
             {
               "type": "write",
-              "start": 2.5,
-              "duration": 1.8
+              "start": 0.7,
+              "duration": 2.13
             }
           ]
         }
@@ -264,8 +264,8 @@
           "animations": [
             {
               "type": "write",
-              "start": 3,
-              "duration": 1.5
+              "start": 0.7,
+              "duration": 2.32
             }
           ]
         }
