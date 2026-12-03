@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kinetic Slash</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+  /* An orange blade slices across and leaves the name behind, with outline
+     echoes trailing it. The role pops in on a skewed tag. */
+  .wrap {
+    position: absolute;
+    left: 150px;
+    bottom: 130px;
+    transform: skewX(-12deg);
+  }
+  .name-box { position: relative; }
+  .name, .echo {
+    font-family: "Anton", sans-serif;
+    font-size: 168px;
+    line-height: 1;
+    letter-spacing: 4px;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .name {
+    position: relative;
+    color: var(--orange);
+    text-shadow: 0 6px 30px rgba(0,0,0,.45);
+    clip-path: inset(0 100% 0 0);
+    animation: reveal .5s cubic-bezier(.6,0,.2,1) .12s both,
+               hide .45s cubic-bezier(.6,0,.4,1) 4.28s forwards;
+  }
+  .echo {
+    position: absolute;
+    left: 0; top: 0;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--orange);
+    opacity: 0;
+  }
+  .echo.e1 { animation: echo1 .7s cubic-bezier(.2,.8,.2,1) .55s both, fade .3s 4.2s forwards; }
+  .echo.e2 { animation: echo2 .8s cubic-bezier(.2,.8,.2,1) .62s both, fade .3s 4.15s forwards; }
+  .blade {
+    position: absolute;
+    top: -30px;
+    bottom: -30px;
+    width: 120px;
+    background: linear-gradient(90deg, var(--orange-soft), var(--orange) 40%, var(--orange-hot));
+    box-shadow: 0 0 40px rgba(255,110,20,.6);
+    transform: translateX(-200px);
+    opacity: 0;
+    animation: slice .62s cubic-bezier(.6,0,.2,1) 0s both;
+  }
+  .blade.out { animation: slice .55s cubic-bezier(.6,0,.4,1) 4.2s forwards; }
+  .tag {
+    display: inline-block;
+    margin-top: 14px;
+    margin-left: 10px;
+    padding: 10px 26px 8px;
+    background: var(--orange);
+    color: var(--ink);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 52px;
+    letter-spacing: 10px;
+    line-height: 1;
+    transform-origin: left center;
+    animation: tag-in .45s cubic-bezier(.3,1.5,.5,1) .72s both,
+               tag-out .3s cubic-bezier(.6,0,.4,1) 4.2s forwards;
+  }
+  /* blade is only visible while it travels; invisible parked at either end */
+  @keyframes slice {
+    0%   { transform: translateX(-200px); opacity: 0; }
+    4%   { opacity: 1; }
+    96%  { opacity: 1; }
+    100% { transform: translateX(820px); opacity: 0; }
+  }
+  @keyframes reveal    { to { clip-path: inset(0 0 0 0); } }
+  @keyframes hide      { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+  @keyframes echo1     { from { opacity: .7; transform: translateX(0); } to { opacity: .45; transform: translateX(-22px); } }
+  @keyframes echo2     { from { opacity: .5; transform: translateX(0); } to { opacity: .22; transform: translateX(-44px); } }
+  @keyframes fade      { to { opacity: 0; } }
+  @keyframes tag-in    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes tag-out   { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="name-box">
+      <p class="echo e2">AAKASH</p>
+      <p class="echo e1">AAKASH</p>
+      <p class="name">AAKASH</p>
+      <div class="blade"></div>
+      <div class="blade out"></div>
+    </div>
+    <div class="tag">VIDEO EDITOR</div>
+  </div>
+</body>
+</html>

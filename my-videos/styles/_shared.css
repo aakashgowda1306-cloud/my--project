@@ -1,0 +1,22 @@
+/* Shared by every style: 1920x1080 transparent canvas + bundled fonts. */
+@font-face { font-family: "Anton"; src: url("../fonts/Anton.woff2") format("woff2"); }
+@font-face { font-family: "Bebas Neue"; src: url("../fonts/BebasNeue.woff2") format("woff2"); }
+@font-face { font-family: "Monoton"; src: url("../fonts/Monoton.woff2") format("woff2"); }
+@font-face { font-family: "Archivo Black"; src: url("../fonts/ArchivoBlack.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 700;
+             src: url("../fonts/PlayfairDisplay-BoldItalic.woff2") format("woff2"); }
+
+:root {
+  --orange: #FF7A1A;
+  --orange-hot: #FF5A00;
+  --orange-soft: #FFB070;
+  --ink: #0D0D0F;
+}
+html, body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Inter Display", "Inter", system-ui, sans-serif;
+}

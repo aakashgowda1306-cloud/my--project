@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neon Sign</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+  /* An orange neon sign stutters on letter by letter (one tube is a little
+     faulty), a glowing underline draws, then it all buzzes off. */
+  .sign {
+    position: absolute;
+    left: 140px;
+    bottom: 140px;
+    animation: power-off .6s steps(1) 4.25s forwards;
+  }
+  .name {
+    margin: 0;
+    font-family: "Monoton", cursive;
+    font-size: 132px;
+    line-height: 1.1;
+    color: #FFD2A8;
+    letter-spacing: 6px;
+  }
+  .name .ch {
+    display: inline-block;
+    opacity: 0;
+    text-shadow:
+      0 0 4px #fff3e6,
+      0 0 12px var(--orange),
+      0 0 28px var(--orange),
+      0 0 60px var(--orange-hot),
+      0 0 110px rgba(255,90,0,.6);
+    animation: flicker .9s linear calc(.15s + var(--i) * .09s) both;
+  }
+  /* the faulty tube */
+  .name .ch:nth-child(3) { animation: flicker-bad 1.6s linear .5s both; }
+  .tube {
+    height: 6px;
+    width: 0;
+    margin: 10px 0 18px 6px;
+    border-radius: 3px;
+    background: #FFE2C6;
+    box-shadow: 0 0 8px var(--orange), 0 0 22px var(--orange), 0 0 46px var(--orange-hot);
+    animation: draw .7s cubic-bezier(.2,.8,.2,1) .9s both;
+  }
+  .role {
+    margin: 0 0 0 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 300;
+    font-size: 40px;
+    letter-spacing: 18px;
+    color: #FFD9B8;
+    text-shadow: 0 0 6px var(--orange), 0 0 18px var(--orange), 0 0 36px var(--orange-hot);
+    opacity: 0;
+    animation: flicker .8s linear 1.15s both;
+  }
+  @keyframes flicker {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; }
+    16%  { opacity: .1; }
+    26%  { opacity: 1; }
+    30%  { opacity: .3; }
+    40%, 100% { opacity: 1; }
+  }
+  @keyframes flicker-bad {
+    0% { opacity: 0; } 8% { opacity: .9; } 12% { opacity: 0; } 30% { opacity: 0; }
+    34% { opacity: 1; } 38% { opacity: .2; } 60% { opacity: .2; } 63% { opacity: 1; }
+    66% { opacity: .5; } 70%, 100% { opacity: 1; }
+  }
+  @keyframes draw { to { width: 560px; } }
+  @keyframes power-off {
+    0% { opacity: 1; } 12% { opacity: .15; } 22% { opacity: 1; } 38% { opacity: .1; }
+    46% { opacity: .8; } 60%, 100% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="sign">
+    <p class="name" data-split>AAKASH</p>
+    <div class="tube"></div>
+    <p class="role">VIDEO EDITOR</p>
+  </div>
+  <script src="_split.js"></script>
+</body>
+</html>

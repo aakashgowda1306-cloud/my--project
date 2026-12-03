@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit Timeline</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+  /* An editor's timeline in miniature: running timecode, a playhead that lays
+     down a clip named "Aakash", an audio waveform, and the role typed in. */
+  .panel {
+    position: absolute;
+    left: 130px;
+    bottom: 120px;
+    width: 860px;
+    padding: 18px 22px 22px;
+    background: rgba(14, 14, 17, .78);
+    border: 1px solid rgba(255, 122, 26, .25);
+    border-radius: 10px;
+    font-family: "JetBrains Mono", monospace;
+    color: var(--orange);
+    clip-path: inset(0 100% 0 0 round 10px);
+    animation: open .45s cubic-bezier(.2,.8,.2,1) 0s both,
+               close .45s cubic-bezier(.6,0,.4,1) 4.4s forwards;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .rec {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--orange-hot);
+    box-shadow: 0 0 12px var(--orange-hot);
+    animation: blink 1s steps(1) infinite;
+  }
+  .head .seq { margin-left: auto; font-size: 20px; letter-spacing: 3px; color: var(--orange-soft); opacity: .8; }
+  .track { display: flex; gap: 10px; height: 116px; margin-bottom: 8px; }
+  .track.a { height: 54px; margin-bottom: 18px; }
+  .label {
+    width: 52px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 600;
+    background: rgba(255,122,26,.12);
+    border-radius: 6px;
+  }
+  .lane {
+    position: relative;
+    flex: 1;
+    background: rgba(255,255,255,.04);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .clip {
+    position: absolute;
+    left: 0; top: 6px; bottom: 6px;
+    width: 0;
+    border-radius: 5px;
+    background: linear-gradient(180deg, rgba(255,122,26,.30), rgba(255,90,0,.16));
+    border: 2px solid var(--orange);
+    border-left-width: 8px;
+    border-right-width: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+    animation: lay .9s cubic-bezier(.45,0,.2,1) .35s both,
+               trim .4s cubic-bezier(.6,0,.4,1) 4.1s forwards;
+  }
+  .clip .title {
+    position: absolute;
+    left: 22px; top: 50%;
+    transform: translateY(-50%);
+    font-family: "Inter Display", sans-serif;
+    font-weight: 800;
+    font-size: 70px;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    color: var(--orange);
+  }
+  .wave {
+    position: absolute; inset: 6px 0;
+    display: flex; align-items: center; gap: 4px;
+    padding-left: 6px;
+  }
+  .wave i {
+    display: block;
+    width: 6px;
+    border-radius: 2px;
+    background: var(--orange-soft);
+    opacity: .75;
+    transform: scaleY(0);
+    animation: bar .35s cubic-bezier(.3,1.6,.5,1) calc(.45s + var(--i) * 12ms) both;
+  }
+  .playhead {
+    position: absolute;
+    top: 72px;
+    bottom: 64px;
+    left: 96px;
+    width: 3px;
+    background: #FFE7D2;
+    box-shadow: 0 0 10px var(--orange);
+    animation: sweep 4.2s cubic-bezier(.45,0,.2,1) .3s both;
+  }
+  .playhead::before {
+    content: "";
+    position: absolute;
+    top: -14px; left: -9px;
+    border: 10px solid transparent;
+    border-top: 14px solid #FFE7D2;
+  }
+  .role {
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 12px;
+    padding-left: 4px;
+    min-height: 44px;
+  }
+  .role .cursor {
+    display: inline-block;
+    width: 18px; height: 34px;
+    margin-left: 4px;
+    vertical-align: -4px;
+    background: var(--orange);
+    animation: blink .8s steps(1) infinite;
+  }
+  @keyframes open  { to { clip-path: inset(0 0 0 0 round 10px); } }
+  @keyframes close { from { clip-path: inset(0 0 0 0 round 10px); } to { clip-path: inset(0 0 100% 0 round 10px); } }
+  @keyframes lay   { to { width: 100%; } }
+  @keyframes trim  { from { width: 100%; } to { width: 0; } }
+  @keyframes bar   { to { transform: scaleY(1); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* fast lay-down with the clip, then a slow drift through the hold */
+  @keyframes sweep {
+    0%   { transform: translateX(0); }
+    22%  { transform: translateX(706px); }
+    100% { transform: translateX(760px); }
+  }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <div class="head">
+      <span class="rec"></span>
+      <span id="tc">00:00:00:00</span>
+      <span class="seq">SEQ · INTRO</span>
+    </div>
+    <div class="track"><div class="label">V1</div>
+      <div class="lane"><div class="clip"><span class="title">Aakash</span></div></div>
+    </div>
+    <div class="track a"><div class="label">A1</div>
+      <div class="lane"><div class="wave" id="wave"></div></div>
+    </div>
+    <div class="role"><span id="role"></span><span class="cursor"></span></div>
+    <div class="playhead"></div>
+  </div>
+  <script>
+    // Deterministic waveform
+    const wave = document.getElementById('wave');
+    let seed = 7;
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 70; i++) {
+      const env = Math.sin((i / 70) * Math.PI) * .6 + .4;
+      const h = Math.max(6, Math.round((rnd() * .7 + .3) * env * 40));
+      wave.insertAdjacentHTML('beforeend', `<i style="height:${h}px;--i:${i}"></i>`);
+    }
+    // Driven by the renderer each frame (ms on the 5s timeline)
+    const ROLE = 'VIDEO EDITOR', FPS = 30;
+    window.seek = ms => {
+      const tc = Math.floor((ms + 3 * 3600e3 + 12 * 60e3) / 1000);   // starts at 03:12:00
+      const f = Math.floor((ms % 1000) / 1000 * FPS);
+      const p = n => String(n).padStart(2, '0');
+      document.getElementById('tc').textContent =
+        `${p(Math.floor(tc / 3600))}:${p(Math.floor(tc / 60) % 60)}:${p(tc % 60)}:${p(f)}`;
+      const typed = Math.max(0, Math.min(ROLE.length, Math.floor((ms - 1100) / 55)));
+      document.getElementById('role').textContent = ROLE.slice(0, typed);
+    };
+    window.seek(0);
+  </script>
+</body>
+</html>
