@@ -77,3 +77,7 @@ src/lib/store/        Store interface; Supabase and demo implementations
 supabase/migrations/  schema, RLS policies, transactional procedures
 tests/                Vitest suites
 ```
+
+## No-setup version (Claude artifact)
+
+`artifact/` builds the same app as a single self-contained page that runs without Supabase, Vercel or email accounts: `node artifact/build.mjs [pageUrl]` writes `artifact/dist/index.html`. It reuses the lesson content, question engine, progress statistics and textbook components. Each signed-in viewer's progress is saved privately to their own Claude account (falling back to browser storage). Differences from the full app: grading happens in the browser, so the answer key is inside the page; there are no 09:00 emails (a ChatGPT reminder prompt is provided in Settings instead).

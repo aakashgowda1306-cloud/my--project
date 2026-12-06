@@ -43,3 +43,6 @@ next-env.d.ts
 # local demo data
 /.data
 !.env.example
+
+# artifact build output
+/artifact/dist
