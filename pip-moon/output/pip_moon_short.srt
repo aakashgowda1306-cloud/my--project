@@ -1,0 +1,60 @@
+1
+00:00:00,500 --> 00:00:01,306
+This is Pip.
+
+2
+00:00:01,606 --> 00:00:04,040
+Pip is a tiny robot with one big dream.
+
+3
+00:00:04,440 --> 00:00:05,871
+One day, I'm going to touch the moon!
+
+4
+00:00:06,271 --> 00:00:09,617
+So Pip built a rocket. Out of cardboard. And a lot of tape.
+
+5
+00:00:10,117 --> 00:00:10,563
+Three!
+
+6
+00:00:11,013 --> 00:00:11,435
+Two!
+
+7
+00:00:11,885 --> 00:00:12,302
+One!
+
+8
+00:00:13,302 --> 00:00:13,771
+Woohoo!
+
+9
+00:00:14,271 --> 00:00:15,829
+Higher, and higher, and higher...
+
+10
+00:00:16,529 --> 00:00:17,019
+Uh oh.
+
+11
+00:00:17,319 --> 00:00:19,177
+The rocket never made it to space.
+
+12
+00:00:20,677 --> 00:00:24,258
+But when Pip landed, the moon was waiting. Right there, in a puddle.
+
+13
+00:00:25,158 --> 00:00:25,963
+I touched the moon!
+
+14
+00:00:26,563 --> 00:00:28,429
+Sometimes, your dream finds you.
+
+15
+00:00:28,729 --> 00:00:29,884
+Follow for more Pip!
+

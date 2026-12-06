@@ -1,0 +1,4 @@
+models/
+output/work/
+output/preview_*.png
+__pycache__/
