@@ -1,6 +1,6 @@
 # Quizy: design
 
-Status: draft for approval · 2026-12-06
+Status: approved · 2026-12-06
 Mockups: https://claude.ai/artifact/K1oKTdJn78kAr9cahEXJf1 (Colors & icon, Home, playable Elevator challenge)
 
 ## 1. Intent
@@ -63,7 +63,7 @@ the failing connection. Option 3 is that choice.
 
 ### 4.1 The day
 - One **game day** for everyone, so the daily leaderboard is fair. The day rolls over at
-  **00:00 in one fixed time zone** (see §11, open question 1). The server decides the date; the
+  **00:00 India Standard Time (IST, UTC+05:30)**. The server decides the date; the
   browser's clock is never trusted.
 - Each game day has exactly 3 challenges: easy, medium, hard.
 - Home shows a countdown to the next set.
@@ -101,7 +101,7 @@ scene illustration (§6.3).
 
 ### 4.5 Leaderboard
 - **Today:** sum of XP earned on today's set. Ties go to whoever finished their last solve earlier.
-- **This week:** sum of XP for the current game week (Monday–Sunday in the game time zone).
+- **This week:** sum of XP for the current game week (Monday–Sunday, IST).
 - **Streaks:** current streak, with ties broken by best streak and then by who reached it first.
 - Show the top 50, and always show the player's own row and rank, even if they're outside the top 50.
 
@@ -208,9 +208,8 @@ puzzles have buttons as well as drag, and the app is screen-reader labelled.
 - **Tests:** unit tests for scoring, streaks, rollover and the hint logic. API tests for checking
   answers and the cheat cases (future challenge, answer not leaked, XP only once). Plus a browser
   test that plays a challenge from start to finish.
-- **Hosting:** any Node host with a persistent disk for the SQLite file (for example Render, Railway
-  or Fly). Picking and setting one up comes after the build (open question 2). Runs locally with one
-  command.
+- **Hosting:** **Render**, as one web service with a persistent disk for the SQLite file. The repo
+  includes a Render blueprint (`render.yaml`). Runs locally with one command.
 
 ## 9. Decisions made by the user
 - Logic only, through real-world scenarios. Game-like.
@@ -219,6 +218,7 @@ puzzles have buttons as well as drag, and the app is screen-reader labelled.
 - A leaderboard is required. Players identify with a nickname, with no sign-up.
 - Palette A "Ivory Lab" and the Branch icon.
 - Technical approach left to Claude: our own small server (§3).
+- Day rollover at midnight IST; hosting on Render.
 
 ## 10. Calls Claude made (check these)
 - 3 challenges a day, easy/medium/hard, with XP 20/40/60 and a 25% penalty per wrong try.
@@ -229,11 +229,9 @@ puzzles have buttons as well as drag, and the app is screen-reader labelled.
 - Rerun the bank if the schedule runs out.
 - v1 content: 30 days / 90 challenges, English only.
 
-## 11. Open questions for the user
-1. **Which time zone does the day roll over in?** It's the same moment for everyone. For example,
-   midnight in India (IST) or midnight UTC.
-2. **Where will it be hosted, and do you have an account there?** This doesn't block the build;
-   it's needed to go live.
+## 11. Answered questions
+1. The day rolls over at **midnight IST**.
+2. Hosting is on **Render**.
 
 ## 12. Left to the builder
 Component structure, the exact copy, illustration details for each scene theme, the drag-and-drop
