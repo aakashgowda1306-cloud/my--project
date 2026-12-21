@@ -3,6 +3,9 @@
 //   node render.js                     render every style, then the gallery
 //   node render.js 03-neon 05-editorial  render only those styles (and the gallery)
 //
+// A style can set its length with <meta name="duration" content="10"> (seconds);
+// the default is 5.
+//
 // For each style NAME, writes to out/:
 //   NAME.mov          ProRes 4444 with alpha: drop straight onto footage in any NLE
 //   NAME.webm         VP9 with alpha: small, for web or lighter editors
@@ -14,7 +17,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const FPS = 30, SECONDS = 5, W = 1920, H = 1080;
+const FPS = 30, DEFAULT_SECONDS = 5, W = 1920, H = 1080;
 const STYLES = path.join(__dirname, 'styles');
 const OUT = path.join(__dirname, 'out');
 const LABEL_FONT = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf';
@@ -39,7 +42,9 @@ async function open(browser, file) {
 async function renderStyle(browser, name, bg) {
   const frames = fs.mkdtempSync(path.join(os.tmpdir(), `lt-${name}-`));
   const page = await open(browser, `${name}.html`);
-  for (let i = 0; i < FPS * SECONDS; i++) {
+  const seconds = await page.evaluate(d =>
+    Number(document.querySelector('meta[name=duration]')?.content) || d, DEFAULT_SECONDS);
+  for (let i = 0; i < FPS * seconds; i++) {
     const ms = (i / FPS) * 1000;
     await page.evaluate(t => {
       document.getAnimations().forEach(a => (a.currentTime = t));
@@ -62,22 +67,28 @@ async function renderStyle(browser, name, bg) {
       '-c:v', 'libx264', '-crf', '18', '-movflags', '+faststart',
       path.join(OUT, `${name}-preview.mp4`)]);
   fs.rmSync(frames, { recursive: true, force: true });
-  console.log('  rendered', name);
+  console.log(`  rendered ${name} (${seconds}s)`);
 }
 
+const duration = file => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries',
+  'format=duration', '-of', 'default=nw=1:nk=1', file]).toString());
+
 function gallery(names) {
-  // Up to 6 styles in a 3x2 grid, each labelled.
+  // Up to 6 styles in a 3x2 grid, each labelled. Shorter clips hold their
+  // last (empty) frame until the longest one finishes.
   const cols = 3, tw = W / cols, th = H / 2;
   const shown = names.slice(0, 6);
-  const inputs = shown.flatMap(n => ['-i', path.join(OUT, `${n}-preview.mp4`)]);
+  const files = shown.map(n => path.join(OUT, `${n}-preview.mp4`));
+  const longest = Math.max(...files.map(duration));
+  const inputs = files.flatMap(f => ['-i', f]);
   const esc = s => s.replace(/[:\\']/g, m => '\\' + m);
   const cells = shown.map((n, i) =>
-    `[${i}]scale=${tw}:${th},drawtext=fontfile=${LABEL_FONT}:text='${esc(n)}':` +
+    `[${i}]tpad=stop_mode=clone:stop_duration=${longest},scale=${tw}:${th},drawtext=fontfile=${LABEL_FONT}:text='${esc(n)}':` +
     `x=24:y=22:fontsize=28:fontcolor=white@0.85:box=1:boxcolor=black@0.45:boxborderw=10[v${i}]`);
   const layout = shown.map((_, i) => `${(i % cols) * tw}_${Math.floor(i / cols) * th}`).join('|');
   const stack = shown.map((_, i) => `[v${i}]`).join('') +
     `xstack=inputs=${shown.length}:layout=${layout}:fill=black,format=yuv420p[g]`;
-  ff([...inputs, '-filter_complex', [...cells, stack].join(';'), '-map', '[g]',
+  ff([...inputs, '-filter_complex', [...cells, stack].join(';'), '-map', '[g]', '-t', String(longest),
       '-c:v', 'libx264', '-crf', '20', '-movflags', '+faststart', path.join(OUT, 'gallery.mp4')]);
   ff(['-ss', '2.5', '-i', path.join(OUT, 'gallery.mp4'), '-frames:v', '1', path.join(OUT, 'gallery.png')]);
   console.log('  rendered gallery');

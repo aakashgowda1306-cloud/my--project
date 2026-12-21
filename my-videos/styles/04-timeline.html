@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Edit Timeline</title>
+<meta name="duration" content="10">
 <link rel="stylesheet" href="_shared.css">
 <style>
   /* An editor's timeline in miniature: running timecode, a playhead that lays
-     down a clip named "Aakash", an audio waveform, and the role typed in. */
+     down a clip named "Aakash", an audio waveform, and the role typed in.
+     10s timeline: 0-1.8s build in, 1.8-9.1s live hold (timecode runs, playhead
+     drifts, waveform moves like a level meter), 9.1-9.85s build out. */
   .panel {
     position: absolute;
     left: 130px;
@@ -20,7 +23,7 @@
     color: var(--orange);
     clip-path: inset(0 100% 0 0 round 10px);
     animation: open .45s cubic-bezier(.2,.8,.2,1) 0s both,
-               close .45s cubic-bezier(.6,0,.4,1) 4.4s forwards;
+               close .45s cubic-bezier(.6,0,.4,1) 9.4s forwards;
   }
   .head {
     display: flex;
@@ -65,7 +68,7 @@
     box-sizing: border-box;
     overflow: hidden;
     animation: lay .9s cubic-bezier(.45,0,.2,1) .35s both,
-               trim .4s cubic-bezier(.6,0,.4,1) 4.1s forwards;
+               trim .4s cubic-bezier(.6,0,.4,1) 9.1s forwards;
   }
   .clip .title {
     position: absolute;
@@ -100,7 +103,7 @@
     width: 3px;
     background: #FFE7D2;
     box-shadow: 0 0 10px var(--orange);
-    animation: sweep 4.2s cubic-bezier(.45,0,.2,1) .3s both;
+    animation: sweep 9.2s linear .3s both;
   }
   .playhead::before {
     content: "";
@@ -130,11 +133,11 @@
   @keyframes trim  { from { width: 100%; } to { width: 0; } }
   @keyframes bar   { to { transform: scaleY(1); } }
   @keyframes blink { 50% { opacity: 0; } }
-  /* fast lay-down with the clip, then a slow drift through the hold */
+  /* fast lay-down with the clip (~0.9s), then a slow steady drift through the hold */
   @keyframes sweep {
-    0%   { transform: translateX(0); }
-    22%  { transform: translateX(706px); }
-    100% { transform: translateX(760px); }
+    0%   { transform: translateX(0); animation-timing-function: cubic-bezier(.45,0,.2,1); }
+    10%  { transform: translateX(706px); animation-timing-function: linear; }
+    100% { transform: translateX(770px); }
   }
 </style>
 </head>
@@ -162,8 +165,9 @@
     for (let i = 0; i < 70; i++) {
       const env = Math.sin((i / 70) * Math.PI) * .6 + .4;
       const h = Math.max(6, Math.round((rnd() * .7 + .3) * env * 40));
-      wave.insertAdjacentHTML('beforeend', `<i style="height:${h}px;--i:${i}"></i>`);
+      wave.insertAdjacentHTML('beforeend', `<i data-h="${h}" style="height:${h}px;--i:${i}"></i>`);
     }
+    const bars = [...wave.children].map((el, i) => ({ el, h: +el.dataset.h, ph: rnd() * 6.28, sp: 5 + rnd() * 7 }));
     // Driven by the renderer each frame (ms on the 5s timeline)
     const ROLE = 'VIDEO EDITOR', FPS = 30;
     window.seek = ms => {
@@ -174,6 +178,13 @@
         `${p(Math.floor(tc / 3600))}:${p(Math.floor(tc / 60) % 60)}:${p(tc % 60)}:${p(f)}`;
       const typed = Math.max(0, Math.min(ROLE.length, Math.floor((ms - 1100) / 55)));
       document.getElementById('role').textContent = ROLE.slice(0, typed);
+      // once the waveform has grown in, keep it moving like a live level meter
+      const live = Math.max(0, Math.min(1, (ms - 1300) / 700));
+      const s = ms / 1000;
+      bars.forEach(b => {
+        const level = .55 + .45 * Math.abs(Math.sin(s * b.sp + b.ph));
+        b.el.style.height = Math.max(4, b.h * (1 - live + live * level)) + 'px';
+      });
     };
     window.seek(0);
   </script>
