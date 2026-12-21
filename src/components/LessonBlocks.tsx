@@ -5,6 +5,8 @@ import { Calculator } from "./activities/Calculator";
 import { Flashcards } from "./activities/Flashcards";
 import { Timeline } from "./activities/Timeline";
 import { SelfCheck } from "./activities/SelfCheck";
+import { PythonRunner } from "./activities/PythonRunner";
+import { CodeView } from "./CodeView";
 
 function BlockView({ block }: { block: Block }) {
   switch (block.type) {
@@ -72,12 +74,14 @@ function BlockView({ block }: { block: Block }) {
             {block.items.map((t, i) => (
               <li key={i} className="flex gap-2">
                 <span className="text-gold">✓</span>
-                {t}
+                <span><RichText text={t} /></span>
               </li>
             ))}
           </ul>
         </div>
       );
+    case "code":
+      return <CodeView code={block.code} output={block.output} title={block.title} />;
     case "activity": {
       const a = block.activity;
       return (
@@ -85,6 +89,7 @@ function BlockView({ block }: { block: Block }) {
           {a.kind === "calculator" && <Calculator id={a.id} title={a.title} description={a.description} />}
           {a.kind === "flashcards" && <Flashcards title={a.title} cards={a.cards} />}
           {a.kind === "timeline" && <Timeline title={a.title} events={a.events} />}
+          {a.kind === "python" && <PythonRunner title={a.title} description={a.description} starter={a.starter} />}
           {a.kind === "selfcheck" && <SelfCheck prompt={a.prompt} options={a.options} answerIndex={a.answerIndex} explanation={a.explanation} />}
         </div>
       );

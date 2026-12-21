@@ -9,7 +9,7 @@ export default function LibraryPage() {
   return (
     <div>
       <p className="text-xs font-semibold uppercase tracking-wider text-gold">Subject library</p>
-      <h1 className="mt-1 text-3xl font-semibold">Five academic departments</h1>
+      <h1 className="mt-1 text-3xl font-semibold">Six academic departments</h1>
       <p className="mt-2 max-w-2xl text-muted">Every lesson from the daily textbook lives here, organised by department and chapter, so you can revise any topic at any time.</p>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {DEPARTMENTS.map((d) => (

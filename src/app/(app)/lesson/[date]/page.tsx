@@ -28,7 +28,7 @@ export default async function LessonPage({ params }: { params: Promise<{ date: s
       <aside className="lg:sticky lg:top-6 lg:self-start">
         <p className="text-xs font-semibold uppercase tracking-wider text-gold">Daily Textbook</p>
         <h1 className="mt-1 text-xl font-semibold leading-snug">{formatLongDate(date)}</h1>
-        <p className="mt-1 text-sm text-muted">{done.size} of 5 sections complete</p>
+        <p className="mt-1 text-sm text-muted">{done.size} of {lessons.length} sections complete</p>
         <nav aria-label="Sections" className="mt-4 space-y-1">
           {lessons.map((l, i) => (
             <a key={l.id} href={`#section-${i + 1}`} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-white">
@@ -45,7 +45,7 @@ export default async function LessonPage({ params }: { params: Promise<{ date: s
             </a>
           )}
           <Link href={`/lesson/${date}/practice`} className="btn btn-primary w-full">
-            {session.submittedAt ? `View results (${session.score}/5)` : "Practice assessment →"}
+            {session.submittedAt ? `View results (${session.score}/${session.questions.length})` : "Practice assessment →"}
           </Link>
         </div>
       </aside>
@@ -59,7 +59,7 @@ export default async function LessonPage({ params }: { params: Promise<{ date: s
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <DeptLabel id={lesson.department} />
                   <span className="text-xs text-muted">
-                    Section {i + 1} of 5 · {lesson.chapter} · {lesson.minutes} min read
+                    Section {i + 1} of {lessons.length} · {lesson.chapter} · {lesson.minutes} min read
                   </span>
                 </div>
                 <h2 className="mt-2 text-2xl font-semibold">{lesson.title}</h2>
@@ -80,7 +80,7 @@ export default async function LessonPage({ params }: { params: Promise<{ date: s
         <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
           <div>
             <h2 className="text-xl font-semibold">Ready to test yourself?</h2>
-            <p className="text-sm text-muted">Five fresh questions, one from each department. Answers and explanations appear after you submit.</p>
+            <p className="text-sm text-muted">Fresh questions, one from each department. Answers and explanations appear after you submit.</p>
           </div>
           <Link href={`/lesson/${date}/practice`} className="btn btn-primary">
             {session.submittedAt ? "View results" : "Start practice assessment"}

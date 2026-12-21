@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildDailyQuestions, lessonsForDate } from "@/lib/curriculum";
 import { grade, splitKeys } from "@/lib/questions";
 import { addDays } from "@/lib/date";
-import { DEPARTMENT_IDS } from "@/lib/departments";
+import { DEPARTMENT_COUNT, DEPARTMENT_IDS } from "@/lib/departments";
 import { emi } from "@/lib/content/business-math";
 import { buildProgressReport, levelsFrom, type SessionSummary } from "@/lib/stats";
 
@@ -16,7 +16,7 @@ describe("daily plan", () => {
     const a = buildDailyQuestions({ studentId: "s1", date: "2026-12-01", seen: new Set() });
     const b = buildDailyQuestions({ studentId: "s1", date: "2026-12-01", seen: new Set() });
     expect(a.questions).toEqual(b.questions);
-    expect(a.questions).toHaveLength(5);
+    expect(a.questions).toHaveLength(DEPARTMENT_COUNT);
   });
 
   it("never repeats a question across 120 consecutive days", () => {
@@ -24,7 +24,7 @@ describe("daily plan", () => {
     let date = "2026-12-01";
     for (let i = 0; i < 120; i++) {
       const { questions } = buildDailyQuestions({ studentId: "student-x", date, seen });
-      expect(questions).toHaveLength(5);
+      expect(questions).toHaveLength(DEPARTMENT_COUNT);
       for (const q of questions) {
         expect(seen.has(q.questionId), `${q.questionId} repeated on ${date}`).toBe(false);
         seen.add(q.questionId);
@@ -51,7 +51,7 @@ describe("grading", () => {
     const selections = keys.map((k, i) => (i < 3 ? k.answerIndex : (k.answerIndex + 1) % 4));
     const result = grade(keys, selections);
     expect(result.score).toBe(3);
-    expect(grade(keys, [null, null, 7, -1, null]).score).toBe(0);
+    expect(grade(keys, [null, null, 7, -1, null, null]).score).toBe(0);
   });
 });
 

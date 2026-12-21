@@ -24,7 +24,7 @@ function toProfile(row: any): Profile {
 
 const SESSION_SELECT =
   "id, student_id, lesson_date, lesson_ids, completed_sections, submitted_at, score, " +
-  "session_questions(position, question_id, department_id, lesson_id, difficulty, prompt, options), " +
+  "session_questions(position, question_id, department_id, lesson_id, difficulty, prompt, code, options), " +
   "attempt_answers(position, selected_index, answer_index, is_correct, explanation)";
 
 function toSession(row: any): DailySession {
@@ -37,6 +37,7 @@ function toSession(row: any): DailySession {
       lessonId: q.lesson_id,
       difficulty: q.difficulty as Difficulty,
       prompt: q.prompt,
+      ...(q.code ? { code: q.code } : {}),
       options: q.options,
     }));
   const answers = [...(row.attempt_answers ?? [])].sort((a: any, b: any) => a.position - b.position);

@@ -56,7 +56,20 @@ export const DEPARTMENTS: Department[] = [
     tint: "bg-amber-50 border-amber-200",
     text: "text-amber-900",
   },
+  {
+    id: "python",
+    name: "Programming in Python",
+    short: "Python",
+    monogram: "Py",
+    description:
+      "Writing and reading real Python: types, strings, lists, functions, dictionaries, recursion and algorithms — with code you can run in the lesson.",
+    accent: "#0f6b74",
+    tint: "bg-cyan-50 border-cyan-200",
+    text: "text-cyan-900",
+  },
 ];
+
+export const DEPARTMENT_COUNT = DEPARTMENTS.length;
 
 export const DEPARTMENT_IDS = DEPARTMENTS.map((d) => d.id);
 

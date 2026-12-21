@@ -3,7 +3,7 @@ import { buildDailyQuestions } from "./curriculum";
 import { levelsFrom } from "./stats";
 import { getStore, type DailySession } from "./store";
 
-/** Returns the student's session for a date, creating it (with five never-seen questions) on first open. */
+/** Returns the student's session for a date, creating it (with one never-seen question per department) on first open. */
 export async function getOrCreateSession(studentId: string, date: string): Promise<DailySession> {
   const store = getStore();
   const existing = await store.getSession(studentId, date);

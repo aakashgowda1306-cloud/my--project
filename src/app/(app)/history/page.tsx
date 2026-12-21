@@ -40,11 +40,11 @@ export default async function HistoryPage() {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <p className="font-serif text-lg font-semibold">{formatLongDate(s.lessonDate)}</p>
-                        <p className="text-sm text-muted">{s.completedSections.length} of 5 sections read</p>
+                        <p className="text-sm text-muted">{s.completedSections.length} of {s.lessonIds.length} sections read</p>
                       </div>
                       <div className="text-right">
                         {s.submittedAt ? (
-                          <p className="font-serif text-2xl font-semibold text-navy">{s.score}<span className="text-base text-muted"> / 5</span></p>
+                          <p className="font-serif text-2xl font-semibold text-navy">{s.score}<span className="text-base text-muted"> / {s.lessonIds.length}</span></p>
                         ) : (
                           <p className="text-sm font-medium text-amber-800">Assessment not submitted</p>
                         )}

@@ -4,6 +4,8 @@ import { historyLessons } from "./history";
 import { advancedMathLessons } from "./advanced-math";
 import { everydayMathLessons } from "./everyday-math";
 import { businessMathLessons } from "./business-math";
+import { pythonLessons } from "./python";
+import { MORE_QUESTIONS } from "./more-questions";
 
 export const LESSONS_BY_DEPARTMENT: Record<DepartmentId, Lesson[]> = {
   science: scienceLessons,
@@ -11,7 +13,14 @@ export const LESSONS_BY_DEPARTMENT: Record<DepartmentId, Lesson[]> = {
   "advanced-math": advancedMathLessons,
   "everyday-math": everydayMathLessons,
   "business-math": businessMathLessons,
+  python: pythonLessons,
 };
+
+// Merge the extra fixed questions into their lessons' banks.
+for (const lesson of Object.values(LESSONS_BY_DEPARTMENT).flat()) {
+  const extra = MORE_QUESTIONS[lesson.id];
+  if (extra) lesson.questions = [...lesson.questions, ...extra.filter((q) => !lesson.questions.some((x) => x.id === q.id))];
+}
 
 export const ALL_LESSONS: Lesson[] = Object.values(LESSONS_BY_DEPARTMENT).flat();
 

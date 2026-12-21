@@ -5,7 +5,7 @@ import { createRng } from "./rng";
 import { instantiate } from "./questions";
 import type { DepartmentId, Difficulty, InstantiatedQuestion, Lesson, QuestionSource } from "./types";
 
-/** The five lessons (one per department) scheduled for a calendar date. Same for every student. */
+/** The day's lessons (one per department) scheduled for a calendar date. Same for every student. */
 export function lessonsForDate(date: string): Lesson[] {
   const day = curriculumDay(date);
   return DEPARTMENT_IDS.map((dept) => {
@@ -20,7 +20,7 @@ export type Levels = Record<DepartmentId, Difficulty>;
 export const DEFAULT_LEVELS: Levels = Object.fromEntries(DEPARTMENT_IDS.map((d) => [d, 2])) as Levels;
 
 /** Generated-question departments used as a fallback when a fixed bank is exhausted. */
-const FALLBACK_DEPARTMENTS: DepartmentId[] = ["everyday-math", "business-math", "advanced-math"];
+const FALLBACK_DEPARTMENTS: DepartmentId[] = ["everyday-math", "business-math", "advanced-math", "python"];
 
 function orderedCandidates(lesson: Lesson, level: Difficulty): { source: QuestionSource; lesson: Lesson }[] {
   const all = LESSONS_BY_DEPARTMENT[lesson.department];
@@ -41,7 +41,7 @@ export interface BuildOptions {
 }
 
 /**
- * Builds five fresh questions — one per department, matched to the student's level —
+ * Builds fresh questions — one per department, matched to the student's level —
  * that the student has never been given before. Prefers questions from the day's own lesson.
  */
 export function buildDailyQuestions({ studentId, date, seen, levels = DEFAULT_LEVELS }: BuildOptions): {
@@ -61,7 +61,7 @@ export function buildDailyQuestions({ studentId, date, seen, levels = DEFAULT_LE
     }
     if (!picked) {
       // The fixed bank for this department is exhausted: substitute a freshly generated
-      // mathematics question so the student still receives five never-seen questions.
+      // mathematics question so the student still receives a full set of never-seen questions.
       for (const dept of FALLBACK_DEPARTMENTS) {
         for (const l of LESSONS_BY_DEPARTMENT[dept]) {
           for (const s of l.questions.filter((q) => q.kind === "generated")) {

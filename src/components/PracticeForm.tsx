@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { submitPracticeAction, type SubmitState } from "@/app/(app)/actions";
 import type { PublicQuestion } from "@/lib/types";
 import { DeptLabel } from "./DeptBadge";
+import { CodeView } from "./CodeView";
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -33,6 +34,7 @@ export function PracticeForm({ date, questions }: { date: string; questions: Pub
             </span>
           </div>
           <p className="mt-3 font-serif text-lg leading-relaxed">{q.prompt}</p>
+          {q.code && <div className="mt-3"><CodeView code={q.code} /></div>}
           <div className="mt-4 grid gap-2">
             {q.options.map((opt, i) => {
               const checked = answers[q.position] === i;

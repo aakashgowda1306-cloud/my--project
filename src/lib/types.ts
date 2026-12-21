@@ -3,7 +3,8 @@ export type DepartmentId =
   | "history"
   | "advanced-math"
   | "everyday-math"
-  | "business-math";
+  | "business-math"
+  | "python";
 
 export type Difficulty = 1 | 2 | 3; // 1 = foundation, 2 = challenging (default), 3 = advanced
 
@@ -35,6 +36,7 @@ export type Activity =
   | { kind: "calculator"; id: CalculatorId; title: string; description: string }
   | { kind: "flashcards"; title: string; cards: { front: string; back: string }[] }
   | { kind: "timeline"; title: string; events: { year: number; label: string }[] }
+  | { kind: "python"; title: string; description: string; starter: string }
   | {
       kind: "selfcheck";
       prompt: string;
@@ -50,7 +52,8 @@ export type Block =
   | { type: "facts"; title?: string; items: string[] }
   | { type: "activity"; activity: Activity }
   | { type: "diagram"; id: DiagramId; caption: string }
-  | { type: "takeaways"; items: string[] };
+  | { type: "takeaways"; items: string[] }
+  | { type: "code"; title?: string; code: string; output?: string };
 
 export interface Rng {
   next(): number;
@@ -66,6 +69,8 @@ export interface StaticQuestion {
   options: [string, string, string, string];
   answerIndex: 0 | 1 | 2 | 3;
   explanation: string;
+  /** Python source shown with the question; its printed output must equal the correct option. */
+  code?: string;
   /** Optional independent numeric check used by the content validation suite. */
   verify?: () => boolean;
 }
@@ -77,6 +82,8 @@ export interface GeneratedQuestion {
   correct: string;
   distractors: [string, string, string];
   explanation: string;
+  /** Python source shown with the question; its printed output must equal `correct`. */
+  code?: string;
 }
 
 export interface QuestionTemplate {
@@ -108,6 +115,7 @@ export interface PublicQuestion {
   difficulty: Difficulty;
   prompt: string;
   options: string[];
+  code?: string;
 }
 
 /** Server-only answer key for a session question. */

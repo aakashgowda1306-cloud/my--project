@@ -34,7 +34,7 @@ export function LearningCalendar({ month, sessions, today }: { month: string; se
                 : future
                   ? "text-line"
                   : "bg-paper text-muted";
-          const label = `${date}: ${status === "done" ? `assessment completed, score ${s?.score}/5` : status === "started" ? "lesson started" : future ? "upcoming" : "no activity"}`;
+          const label = `${date}: ${status === "done" ? `assessment completed, score ${s?.score}/${s?.lessonIds.length}` : status === "started" ? "lesson started" : future ? "upcoming" : "no activity"}`;
           const inner = (
             <span className={`flex aspect-square items-center justify-center rounded text-xs font-medium ${cls} ${date === today ? "outline-2 outline-gold" : ""}`}>
               {Number(date.slice(8))}

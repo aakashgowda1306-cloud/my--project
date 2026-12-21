@@ -98,15 +98,15 @@ export function buildProgressReport(sessions: SessionSummary[], today: string = 
   const improvements = [...rated].reverse().filter((d) => (d.accuracy ?? 1) < 0.7).slice(0, 2);
 
   const { current, longest } = streaks(new Set(submitted.map((s) => s.lessonDate)), today);
-  const perfect = submitted.some((s) => s.score === 5);
-  const fullReads = sessions.filter((s) => s.completedSections.length >= 5).length;
+  const perfect = submitted.some((s) => s.score !== null && s.score === s.answers.length && s.answers.length > 0);
+  const fullReads = sessions.filter((s) => s.lessonIds.length > 0 && s.completedSections.length >= s.lessonIds.length).length;
   const polymath = departments.every((d) => d.answered >= 3 && (d.accuracy ?? 0) >= 0.6);
 
   const achievements: Achievement[] = [
     { id: "first-steps", title: "First Steps", description: "Complete your first practice assessment.", earned: submitted.length >= 1 },
-    { id: "perfect-paper", title: "Perfect Paper", description: "Score 5 out of 5 on a daily assessment.", earned: perfect },
+    { id: "perfect-paper", title: "Perfect Paper", description: "Get every question right on a daily assessment.", earned: perfect },
     { id: "week-streak", title: "Seven-Day Scholar", description: "Complete assessments seven days in a row.", earned: longest >= 7 },
-    { id: "bookworm", title: "Bookworm", description: "Finish all five sections of the daily textbook ten times.", earned: fullReads >= 10 },
+    { id: "bookworm", title: "Bookworm", description: "Finish every section of the daily textbook ten times.", earned: fullReads >= 10 },
     { id: "polymath", title: "Polymath", description: "Reach 60% accuracy in every department (3+ answers each).", earned: polymath },
     { id: "half-century", title: "Half-Century", description: "Answer 50 practice questions.", earned: answers.length >= 50 },
   ];

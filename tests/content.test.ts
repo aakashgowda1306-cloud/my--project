@@ -13,6 +13,13 @@ describe("content bank", () => {
     for (const d of DEPARTMENT_IDS) expect(LESSONS_BY_DEPARTMENT[d].length).toBeGreaterThanOrEqual(5);
   });
 
+  it("has at least 48 fixed questions each for Science and History", () => {
+    for (const d of ["science", "history"] as const) {
+      const n = LESSONS_BY_DEPARTMENT[d].reduce((s, l) => s + l.questions.length, 0);
+      expect(n, d).toBeGreaterThanOrEqual(48);
+    }
+  });
+
   it("uses unique lesson and question ids", () => {
     const lessonIds = ALL_LESSONS.map((l) => l.id);
     expect(new Set(lessonIds).size).toBe(lessonIds.length);

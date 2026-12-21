@@ -48,11 +48,11 @@ export default async function DashboardPage() {
               <h2 className="mt-1 text-2xl font-semibold">Daily Textbook · {formatShortDate(today)}</h2>
             </div>
             <span className="text-sm text-muted">
-              {todays?.submittedAt ? `Assessment scored ${todays.score}/5` : `${sectionsDone} of 5 sections read`}
+              {todays?.submittedAt ? `Assessment scored ${todays.score}/${lessons.length}` : `${sectionsDone} of ${lessons.length} sections read`}
             </span>
           </div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper">
-            <div className="h-full rounded-full bg-navy transition-all" style={{ width: `${(sectionsDone / 5) * 100}%` }} />
+            <div className="h-full rounded-full bg-navy transition-all" style={{ width: `${(sectionsDone / lessons.length) * 100}%` }} />
           </div>
           <ol className="mt-5 divide-y divide-line">
             {lessons.map((l, i) => (
@@ -69,7 +69,7 @@ export default async function DashboardPage() {
           </ol>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href={`/lesson/${today}`} className="btn btn-primary">
-              {sectionsDone === 0 ? "Start today's lesson" : sectionsDone < 5 ? "Continue reading" : "Review lesson"}
+              {sectionsDone === 0 ? "Start today's lesson" : sectionsDone < lessons.length ? "Continue reading" : "Review lesson"}
             </Link>
             <Link href={`/lesson/${today}/practice`} className="btn btn-ghost">
               {todays?.submittedAt ? "View results" : "Practice assessment"}
@@ -97,9 +97,9 @@ export default async function DashboardPage() {
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="card p-6">
           <h2 className="text-lg font-semibold">Scores</h2>
-          <p className="text-sm text-muted">Your last 14 assessments{report.averageScore !== null && ` · average ${report.averageScore.toFixed(1)} / 5`}</p>
+          <p className="text-sm text-muted">Your last 14 assessments{report.averageScore !== null && ` · average ${report.averageScore.toFixed(1)} / ${lessons.length}`}</p>
           <div className="mt-4">
-            <ScoreTrend data={report.scoreSeries.slice(-14).map((s) => ({ ...s, label: formatShortDate(s.date) }))} />
+            <ScoreTrend max={lessons.length} data={report.scoreSeries.slice(-14).map((s) => ({ ...s, label: formatShortDate(s.date) }))} />
           </div>
         </div>
         <div className="card p-6">

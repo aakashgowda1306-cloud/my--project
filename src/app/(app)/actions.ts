@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { endSession, requireUser } from "@/lib/auth";
 import { isOpenLessonDate } from "@/lib/date";
+import { DEPARTMENT_COUNT } from "@/lib/departments";
 import { getStore, AlreadySubmittedError } from "@/lib/store";
 
 const dateSchema = z.string().refine((d) => isOpenLessonDate(d), "This lesson is not open.");
@@ -12,7 +13,7 @@ const dateSchema = z.string().refine((d) => isOpenLessonDate(d), "This lesson is
 export async function completeSectionAction(date: string, section: number) {
   const user = await requireUser();
   const parsedDate = dateSchema.parse(date);
-  const parsedSection = z.number().int().min(0).max(4).parse(section);
+  const parsedSection = z.number().int().min(0).max(DEPARTMENT_COUNT - 1).parse(section);
   await getStore().completeSection(user.id, parsedDate, parsedSection);
   revalidatePath(`/lesson/${parsedDate}`);
   revalidatePath("/dashboard");
@@ -25,7 +26,7 @@ export async function submitPracticeAction(_prev: SubmitState, form: FormData): 
   const date = dateSchema.safeParse(form.get("date"));
   if (!date.success) return { error: "This assessment is no longer open." };
 
-  const selections = Array.from({ length: 5 }, (_, i) => {
+  const selections = Array.from({ length: DEPARTMENT_COUNT }, (_, i) => {
     const raw = form.get(`q${i}`);
     const n = raw === null ? NaN : Number(raw);
     return Number.isInteger(n) && n >= 0 && n <= 3 ? n : null;

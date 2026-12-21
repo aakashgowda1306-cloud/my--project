@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeptLabel } from "@/components/DeptBadge";
 import { PracticeForm } from "@/components/PracticeForm";
+import { CodeView } from "@/components/CodeView";
 import { requireUser } from "@/lib/auth";
 import { formatLongDate, isOpenLessonDate } from "@/lib/date";
 import { getOrCreateSession } from "@/lib/learning";
@@ -27,7 +28,7 @@ export default async function PracticePage({ params }: { params: Promise<{ date:
       {!session.submittedAt || !session.results ? (
         <>
           <p className="mt-2 text-muted">
-            Five questions, four options each. Choose one answer per question. Your score, the correct answers and full explanations are revealed once you submit.
+            {session.questions.length} questions, four options each. Choose one answer per question. Your score, the correct answers and full explanations are revealed once you submit.
           </p>
           <div className="mt-6">
             <PracticeForm date={date} questions={session.questions} />
@@ -40,11 +41,11 @@ export default async function PracticePage({ params }: { params: Promise<{ date:
               <p className="text-sm text-muted">Your score</p>
               <p className="font-serif text-5xl font-semibold text-navy">
                 {session.score}
-                <span className="text-2xl text-muted"> / 5</span>
+                <span className="text-2xl text-muted"> / {session.questions.length}</span>
               </p>
             </div>
             <p className="max-w-sm text-sm text-muted">
-              {session.score === 5
+              {session.score === session.questions.length
                 ? "A perfect paper. Difficulty will step up in departments where you are consistently strong."
                 : session.score! >= 3
                   ? "Solid work. Review the explanations below for the questions you missed."
@@ -66,6 +67,7 @@ export default async function PracticePage({ params }: { params: Promise<{ date:
                 <p className="mt-3 font-serif text-lg leading-relaxed">
                   {q.position + 1}. {q.prompt}
                 </p>
+                {q.code && <div className="mt-3"><CodeView code={q.code} /></div>}
                 <ul className="mt-4 grid gap-2">
                   {q.options.map((opt, i) => {
                     const isAnswer = i === r.answerIndex;

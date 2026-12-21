@@ -11,7 +11,7 @@ export function reminderEmail(displayName: string, date: string) {
   const lessons = lessonsForDate(date);
   const subject = `Your GK Academy lesson for ${formatLongDate(date)}`;
   const listText = lessons.map((l) => `• ${departmentOrThrow(l.department).short}: ${l.title}`).join("\n");
-  const text = `Good morning ${displayName},\n\nToday's daily textbook is ready:\n${listText}\n\nOpen your lesson: ${link}\n\nRead the five sections, then take the five-question practice assessment.\n\n— GK Academy\nTo stop these emails, turn off reminders in Settings.`;
+  const text = `Good morning ${displayName},\n\nToday's daily textbook is ready:\n${listText}\n\nOpen your lesson: ${link}\n\nRead the ${lessons.length} sections, then take the ${lessons.length}-question practice assessment.\n\n— GK Academy\nTo stop these emails, turn off reminders in Settings.`;
   const html = `<!doctype html><html><body style="margin:0;background:#f7f5ef;font-family:Georgia,serif;color:#1f2328">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid #e4dfd3;border-radius:12px">
@@ -19,10 +19,10 @@ export function reminderEmail(displayName: string, date: string) {
 <p style="margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#b08d3c">GK Academy · Daily Textbook</p>
 <h1 style="margin:8px 0 0;font-size:22px">${esc(formatLongDate(date))}</h1></td></tr>
 <tr><td style="padding:24px 32px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6">
-<p>Good morning ${esc(displayName)},</p><p>Today's five sections:</p>
+<p>Good morning ${esc(displayName)},</p><p>Today's ${lessons.length} sections:</p>
 <ul style="padding-left:18px">${lessons.map((l) => `<li><strong>${esc(departmentOrThrow(l.department).short)}:</strong> ${esc(l.title)}</li>`).join("")}</ul>
 <p style="margin:28px 0"><a href="${esc(link)}" style="background:#1e3a5f;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:bold">Open today's lesson</a></p>
-<p style="color:#5b6169;font-size:13px">Finish with the five-question practice assessment — answers and explanations are revealed after you submit.</p>
+<p style="color:#5b6169;font-size:13px">Finish with the ${lessons.length}-question practice assessment — answers and explanations are revealed after you submit.</p>
 </td></tr><tr><td style="padding:16px 32px;font-family:Arial,sans-serif;font-size:12px;color:#8a8f96">You can turn off reminders in Settings.</td></tr>
 </table></td></tr></table></body></html>`;
   return { subject, text, html };

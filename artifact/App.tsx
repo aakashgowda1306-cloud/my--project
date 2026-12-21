@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LessonBlocks } from "@/components/LessonBlocks";
 import { DeptLabel, DeptMark } from "@/components/DeptBadge";
+import { CodeView } from "@/components/CodeView";
 import { ALL_LESSONS, chaptersOf, getLesson, LESSONS_BY_DEPARTMENT } from "@/lib/content";
 import { buildDailyQuestions, lessonsForDate, lessonsFromIds } from "@/lib/curriculum";
 import { addDays, CATCH_UP_DAYS, dateInIST, formatLongDate, formatShortDate, isOpenLessonDate } from "@/lib/date";
@@ -279,10 +280,10 @@ function Dashboard({ today, name, sessions, summaries }: { today: string; name: 
               <p className="text-sm font-semibold text-gold">Today&apos;s learning</p>
               <h2 className="mt-1 text-2xl font-semibold">Daily Textbook · {formatShortDate(today)}</h2>
             </div>
-            <span className="text-sm text-muted">{todays?.submittedAt ? `Assessment scored ${todays.score}/5` : `${done} of 5 sections read`}</span>
+            <span className="text-sm text-muted">{todays?.submittedAt ? `Assessment scored ${todays.score}/${lessons.length}` : `${done} of ${lessons.length} sections read`}</span>
           </div>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-paper">
-            <div className="h-full rounded-full bg-navy" style={{ width: `${(done / 5) * 100}%` }} />
+            <div className="h-full rounded-full bg-navy" style={{ width: `${(done / lessons.length) * 100}%` }} />
           </div>
           <ol className="mt-4 divide-y divide-line">
             {lessons.map((l, i) => (
@@ -298,7 +299,7 @@ function Dashboard({ today, name, sessions, summaries }: { today: string; name: 
             ))}
           </ol>
           <div className="mt-5 flex flex-wrap gap-3">
-            <a href={`#lesson-${today}`} className="btn btn-primary">{done === 0 ? "Start today's lesson" : done < 5 ? "Continue reading" : "Review lesson"}</a>
+            <a href={`#lesson-${today}`} className="btn btn-primary">{done === 0 ? "Start today's lesson" : done < lessons.length ? "Continue reading" : "Review lesson"}</a>
             <a href={`#practice-${today}`} className="btn btn-ghost">{todays?.submittedAt ? "View results" : "Practice assessment"}</a>
           </div>
           {unfinished && (
@@ -317,7 +318,7 @@ function Dashboard({ today, name, sessions, summaries }: { today: string; name: 
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="card p-6">
           <h2 className="text-lg font-semibold">Scores</h2>
-          <p className="text-sm text-muted">{series.length === 1 ? "Your first assessment" : `Last ${series.length} assessments`}{report.averageScore !== null && ` · average ${report.averageScore.toFixed(1)} / 5`}</p>
+          <p className="text-sm text-muted">{series.length === 1 ? "Your first assessment" : `Last ${series.length} assessments`}{report.averageScore !== null && ` · average ${report.averageScore.toFixed(1)} / ${lessons.length}`}</p>
           {series.length === 0 ? (
             <p className="flex h-44 items-center justify-center text-sm text-muted">Complete your first assessment to see your scores here.</p>
           ) : (
@@ -325,7 +326,7 @@ function Dashboard({ today, name, sessions, summaries }: { today: string; name: 
               {series.map((s) => (
                 <div key={s.date} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
                   <span className="text-xs font-semibold tabular-nums text-navy">{s.score}</span>
-                  <div className="w-full max-w-10 rounded-t bg-navy" style={{ height: `${Math.max(s.score / 5, 0.03) * 100}%` }} />
+                  <div className="w-full max-w-10 rounded-t bg-navy" style={{ height: `${Math.max(s.score / lessons.length, 0.03) * 100}%` }} />
                   <span className="whitespace-nowrap text-[11px] text-muted">{formatShortDate(s.date)}</span>
                 </div>
               ))}
@@ -444,7 +445,7 @@ function Calendar({ month, summaries, today }: { month: string; summaries: Sessi
           const s = by.get(date);
           const status = s?.submittedAt ? "done" : s ? "started" : "none";
           const cls = status === "done" ? "bg-navy text-white" : status === "started" ? "bg-amber-100 text-amber-900 ring-1 ring-gold" : date > today ? "text-line" : "bg-white text-muted";
-          const label = `${formatLongDate(date)}: ${status === "done" ? `scored ${s?.score}/5` : status === "started" ? "in progress" : date > today ? "upcoming" : "not started"}`;
+          const label = `${formatLongDate(date)}: ${status === "done" ? `scored ${s?.score}/${s?.lessonIds.length}` : status === "started" ? "in progress" : date > today ? "upcoming" : "not started"}`;
           const cell = <span className={`flex aspect-square items-center justify-center rounded text-[13px] font-medium ${cls} ${date === today ? "outline-2 outline-gold" : ""}`}>{Number(date.slice(8))}</span>;
           return isOpenLessonDate(date, today) ? (
             <a key={date} href={`#lesson-${date}`} title={label} aria-label={label} className="hover:opacity-80">{cell}</a>
@@ -484,7 +485,7 @@ function LessonView(props: SessionProps) {
       <aside className="lg:sticky lg:top-6 lg:self-start">
         <p className="text-sm font-semibold text-gold">Daily Textbook</p>
         <h1 className="mt-1 text-xl font-semibold leading-snug">{formatLongDate(props.date)}</h1>
-        <p className="mt-1 text-sm text-muted">{done.size} of 5 sections complete</p>
+        <p className="mt-1 text-sm text-muted">{done.size} of {lessons.length} sections complete</p>
         <nav aria-label="Sections" className="mt-4 space-y-1">
           {lessons.map((l, i) => (
             <button key={l.id} type="button" onClick={() => document.getElementById(`section-${i + 1}`)?.scrollIntoView({ behavior: "smooth" })} className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm hover:bg-white">
@@ -500,7 +501,7 @@ function LessonView(props: SessionProps) {
               Continue reading
             </button>
           )}
-          <a href={`#practice-${props.date}`} className="btn btn-primary w-full">{session.submittedAt ? `View results (${session.score}/5)` : "Practice assessment →"}</a>
+          <a href={`#practice-${props.date}`} className="btn btn-primary w-full">{session.submittedAt ? `View results (${session.score}/${session.questions.length})` : "Practice assessment →"}</a>
         </div>
       </aside>
       <div className="space-y-10">
@@ -511,7 +512,7 @@ function LessonView(props: SessionProps) {
               <header className="border-b border-line p-6" style={{ borderTop: `4px solid ${dept.accent}` }}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <DeptLabel id={lesson.department} />
-                  <span className="text-[13px] text-muted">Section {i + 1} of 5 · {lesson.chapter} · {lesson.minutes} min</span>
+                  <span className="text-[13px] text-muted">Section {i + 1} of {lessons.length} · {lesson.chapter} · {lesson.minutes} min</span>
                 </div>
                 <h2 className="mt-2 text-2xl font-semibold">{lesson.title}</h2>
                 <p className="mt-1 text-muted">{lesson.summary}</p>
@@ -531,7 +532,7 @@ function LessonView(props: SessionProps) {
         <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
           <div>
             <h2 className="text-xl font-semibold">Ready to test yourself?</h2>
-            <p className="text-sm text-muted">Five fresh questions, one per department. Answers and explanations appear after you submit.</p>
+            <p className="text-sm text-muted">{lessons.length} fresh questions, one per department. Answers and explanations appear after you submit.</p>
           </div>
           <a href={`#practice-${props.date}`} className="btn btn-primary">{session.submittedAt ? "View results" : "Start practice assessment"}</a>
         </div>
@@ -570,16 +571,17 @@ function PracticeView(props: SessionProps) {
 
       {!session.submittedAt || !session.results ? (
         <>
-          <p className="mt-2 text-muted">Five questions, four options each. Your score, the correct answers and full explanations appear once you submit.</p>
+          <p className="mt-2 text-muted">{session.questions.length} questions, four options each. Your score, the correct answers and full explanations appear once you submit.</p>
           <div className="mt-6 space-y-6">
             {session.questions.map((q) => (
               <fieldset key={q.position} className="card p-6">
                 <legend className="sr-only">Question {q.position + 1}</legend>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <DeptLabel id={q.department} />
-                  <span className="text-[13px] text-muted">Question {q.position + 1} of 5 · {LEVEL[q.difficulty]}</span>
+                  <span className="text-[13px] text-muted">Question {q.position + 1} of {session.questions.length} · {LEVEL[q.difficulty]}</span>
                 </div>
                 <p className="mt-3 font-serif text-lg leading-relaxed">{q.prompt}</p>
+                {q.code && <div className="mt-3"><CodeView code={q.code} /></div>}
                 <div className="mt-4 grid gap-2">
                   {q.options.map((opt, i) => {
                     const checked = answers[q.position] === i;
@@ -598,7 +600,7 @@ function PracticeView(props: SessionProps) {
           <div className="sticky bottom-4 mt-6 rounded-xl border border-line bg-white p-4 shadow-sm">
             {confirming ? (
               <div className="flex flex-wrap items-center justify-between gap-3" role="alertdialog" aria-label="Confirm submission">
-                <span className="text-sm">You&apos;ve answered {answered} of 5. Unanswered questions count as incorrect. Submit anyway?</span>
+                <span className="text-sm">You&apos;ve answered {answered} of {session.questions.length}. Unanswered questions count as incorrect. Submit anyway?</span>
                 <span className="flex gap-2">
                   <button type="button" className="btn btn-ghost" onClick={() => setConfirming(false)}>Keep answering</button>
                   <button type="button" className="btn btn-primary" onClick={submit}>Submit</button>
@@ -606,8 +608,8 @@ function PracticeView(props: SessionProps) {
               </div>
             ) : (
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="text-sm text-muted">{answered} of 5 answered</span>
-                <button type="button" className="btn btn-primary" onClick={() => (answered < 5 ? setConfirming(true) : submit())}>Submit answers</button>
+                <span className="text-sm text-muted">{answered} of {session.questions.length} answered</span>
+                <button type="button" className="btn btn-primary" onClick={() => (answered < session.questions.length ? setConfirming(true) : submit())}>Submit answers</button>
               </div>
             )}
           </div>
@@ -626,10 +628,10 @@ function Results({ session }: { session: Session }) {
       <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
           <p className="text-sm text-muted">Your score</p>
-          <p className="font-serif text-5xl font-semibold text-navy">{score}<span className="text-2xl text-muted"> / 5</span></p>
+          <p className="font-serif text-5xl font-semibold text-navy">{score}<span className="text-2xl text-muted"> / {session.questions.length}</span></p>
         </div>
         <p className="max-w-sm text-sm text-muted">
-          {score === 5 ? "A perfect paper. Difficulty steps up where you're consistently strong." : score >= 3 ? "Solid work. Review the explanations for the questions you missed." : "A tough paper. Re-read the related sections — difficulty adjusts to help you consolidate."}
+          {score === session.questions.length ? "A perfect paper. Difficulty steps up where you're consistently strong." : score >= 3 ? "Solid work. Review the explanations for the questions you missed." : "A tough paper. Re-read the related sections — difficulty adjusts to help you consolidate."}
         </p>
         <a href="#dashboard" className="btn btn-ghost">Back to dashboard</a>
       </div>
@@ -642,6 +644,7 @@ function Results({ session }: { session: Session }) {
               <span className={`text-sm font-semibold ${r.isCorrect ? "text-good" : "text-bad"}`}>{r.isCorrect ? "Correct" : r.selectedIndex === null ? "Not answered" : "Incorrect"}</span>
             </div>
             <p className="mt-3 font-serif text-lg leading-relaxed">{q.position + 1}. {q.prompt}</p>
+            {q.code && <div className="mt-3"><CodeView code={q.code} /></div>}
             <ul className="mt-4 grid gap-2">
               {q.options.map((opt, i) => {
                 const isAnswer = i === r.answerIndex;
@@ -670,7 +673,7 @@ function Library() {
   return (
     <div>
       <p className="text-sm font-semibold text-gold">Subject library</p>
-      <h1 className="mt-1 text-3xl font-semibold">Five academic departments</h1>
+      <h1 className="mt-1 text-3xl font-semibold">Six academic departments</h1>
       <p className="mt-2 max-w-2xl text-muted">Every lesson from the daily textbook, organised by department and chapter, to revise any time.</p>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {DEPARTMENTS.map((d) => (
@@ -771,10 +774,10 @@ function History({ today, summaries }: { today: string; sessions: Record<string,
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <p className="font-serif text-lg font-semibold">{formatLongDate(s.lessonDate)}</p>
-                      <p className="text-sm text-muted">{s.completedSections.length} of 5 sections read</p>
+                      <p className="text-sm text-muted">{s.completedSections.length} of {s.lessonIds.length} sections read</p>
                     </div>
                     {s.submittedAt ? (
-                      <p className="font-serif text-2xl font-semibold text-navy">{s.score}<span className="text-base text-muted"> / 5</span></p>
+                      <p className="font-serif text-2xl font-semibold text-navy">{s.score}<span className="text-base text-muted"> / {s.lessonIds.length}</span></p>
                     ) : (
                       <p className="text-sm font-medium text-amber-800">Assessment not submitted</p>
                     )}
