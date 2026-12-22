@@ -91,14 +91,33 @@ integrated graphics). If the editor shows a black screen or a Vulkan error:
 | Mouse wheel | Zoom the third-person camera |
 | F3 | Show/hide the debug panel |
 | Esc | Free the mouse (click the window to capture it again) |
+| E | Get in / out of a car (when the "[E] Enter…" prompt shows) |
+
+**While driving** (the blue *Aster Civic Line* is parked on the road right next
+to where you start):
+
+| Key | Action |
+|-----|--------|
+| W | Accelerate |
+| S | Brake; hold it when stopped to reverse |
+| A / D | Steer |
+| Space | Handbrake (slides the rear) |
+| C (hold) | Look behind |
+| Mouse | Look around (recentres after 1.5 s) |
+| V | Chase camera ↔ bonnet camera |
+| Mouse wheel | Chase camera distance |
+| R | Flip the car upright (only when nearly stopped) |
+| E | Get out (only below 15 km/h) |
 
 To stop the game press **F8** in the editor or close the game window.
 
 ## 6. Run the automated tests
 
 The tests start the real game without a window, simulate key presses and check
-51 things (movement, sprint, stamina, jumping, camera switching, camera
-collision, respawn…).
+107 things: 51 for walking (movement, sprint, stamina, jumping, camera
+switching, camera collision, respawn…) and 56 for the car (enter/exit,
+acceleration, top speed, braking distance, steering, rollover, handbrake,
+reverse, cameras, ramps, reset). It takes about 1–2 minutes.
 
 In PowerShell, inside the project folder:
 
@@ -117,18 +136,27 @@ harmless.
 Expected output (abridged):
 
 ```
-===== AFTERLIGHT Phase 1 tests (Godot 4.7.2-stable (official)) =====
+===== AFTERLIGHT tests (Godot 4.7.2-stable (official)) =====
+  --- Player & camera tests (M1) ---
   PASS  main scene is res://scenes/main/main.tscn
   PASS  input action 'move_forward' is mapped
   ...
   PASS  camera stays below the overhang roof (no clipping)
   PASS  falling out of the world respawns the player at PlayerSpawn
-===== 51 passed, 0 failed =====
+  --- Vehicle tests (M2) ---
+  PASS  a vehicle exists in group 'vehicles'
+  ...
+  PASS  0-100 km/h in 7-12 s (compact car)  (8.9 s)
+  PASS  brakes from 100 km/h to 0 in 30-45 m  (38.6 m)
+  ...
+  PASS  if the driver door is blocked, the player exits on the passenger side  (side offset -1.55 m)
+===== 107 passed, 0 failed =====
 Exit code: 0
 ```
 
 Any line starting with `FAIL` means something is broken. The text after it
-tells you what was measured.
+tells you what was measured. Many `PASS` lines also show the measured value in
+brackets, which is handy when you tune the car.
 
 > If you skip `--import` on a fresh clone you will see
 > `Parse Error: Could not find type "PlayerController"`. That's not a bug in the
@@ -155,10 +183,12 @@ up now so it's ready.
      tick *Apply Modifiers*, keep *+Y Up* ticked.
    * Save `.blend` source files in `blender/` and exported `.glb` files in the
      matching `assets/` folder (e.g. `assets/vehicles/`). Godot auto-imports `.glb`.
-   * **Facing direction:** a model that faces the Blender *front* view (−Y)
-     will face **+Z** in Godot. AFTERLIGHT's player and vehicles treat **−Z** as
-     forward, so rotate imported characters/cars 180° around Y inside their
-     scene (we'll do this together when we import the first car).
+   * **Facing direction:** a model whose front points toward Blender **−Y**
+     (the side you see in Blender's *Front* view, numpad 1) will face **+Z** in Godot.
+     * **Vehicles** use **+Z as forward** (that's the direction Godot's
+       `VehicleBody3D` drives), so cars need **no rotation**.
+     * The **player/characters** use **−Z as forward**, so rotate imported
+       characters 180° around Y inside their scene.
 
 > I have not installed or tested Blender in this environment. The settings
 > above are standard for a Blender → Godot glTF pipeline.

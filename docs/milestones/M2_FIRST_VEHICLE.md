@@ -1,6 +1,8 @@
-# Milestone M2 — First Drivable Vehicle (plan)
+# Milestone M2 — First Drivable Vehicle
 
-**Status:** planned, not started. Begin only after you have confirmed M1 on your PC.
+**Status:** ✅ built and passing all automated tests (107/107 on Godot 4.7.2 and
+4.3). 🧪 Waiting for your on-PC check (driving feel, frame rate). The results
+are in `docs/DEVLOG.md` (entry "Phase 2: First drivable vehicle").
 
 ## Objective
 Walk up to an original car, press **E** to get in, drive it around Founders Cross
@@ -52,11 +54,16 @@ data/vehicles/aster_civic_line.tres
 UI/hud/vehicle_hud.tscn + .gd
 tests/test_runner.gd                      (extended)
 ```
+All of these exist. Also added: `tests/vehicle_tests.gd` (the M2 tests, called
+from `test_runner.gd`).
 
 ## Acceptance checklist (to be verified by you on Windows)
 - [ ] "E — Enter" prompt appears within ~2 m of the car door.
 - [ ] Driving with W/S/A/D, Space handbrake, feels controllable at 30–80 km/h.
 - [ ] Car climbs the 15° ramp; doesn't flip on the 30° ramp at ≤40 km/h.
+      (The 30° ramp is steeper than the car's approach angle: the front bumper
+      hits the slope, so expect the car to get partway up (about 1.7 m) and
+      stop. That's realistic. It must not flip.)
 - [ ] Camera never clips into buildings while driving.
 - [ ] E exits; player stands beside the car, walking works again.
 - [ ] All automated tests pass (old + new).

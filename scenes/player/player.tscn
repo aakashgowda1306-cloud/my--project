@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_ctrl"]
 [ext_resource type="Script" path="res://scripts/player/camera_rig.gd" id="2_cam"]
+[ext_resource type="Script" path="res://scripts/player/player_interactor.gd" id="3_interact"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -33,6 +34,9 @@ roughness = 0.8
 [sub_resource type="SphereShape3D" id="SphereShape3D_cam"]
 radius = 0.2
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_reach"]
+radius = 1.4
+
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
 collision_mask = 13
@@ -61,6 +65,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.36)
 layers = 2
 mesh = SubResource("BoxMesh_pack")
 surface_material_override/0 = SubResource("Mat_pack")
+
+[node name="Interactor" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("3_interact")
+
+[node name="ReachShape" type="CollisionShape3D" parent="Interactor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_reach")
 
 [node name="CameraRig" type="Node3D" parent="."]
 top_level = true

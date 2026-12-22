@@ -21,6 +21,8 @@ signal exhausted_changed(is_exhausted: bool)
 signal jumped
 signal landed(impact_speed: float)
 signal respawned
+signal vehicle_entered(vehicle: Node3D)
+signal vehicle_exited(vehicle: Node3D)
 
 enum MoveState { IDLE, WALK, JOG, SPRINT, AIRBORNE }
 
@@ -61,8 +63,10 @@ enum MoveState { IDLE, WALK, JOG, SPRINT, AIRBORNE }
 ## After hitting zero stamina, sprinting is locked until stamina reaches this value.
 @export var exhausted_recover_threshold: float = 30.0
 
-## Vehicles (Phase 2) and cutscenes will set this to false.
+## Vehicles and cutscenes set this to false.
 var input_enabled: bool = true
+## The vehicle we are driving, or null when on foot.
+var current_vehicle: Node3D = null
 var stamina: float = 100.0
 var is_exhausted: bool = false
 var move_state: MoveState = MoveState.IDLE
@@ -73,10 +77,14 @@ var _jump_buffer_timer: float = 0.0
 var _regen_delay_timer: float = 0.0
 var _spawn_transform: Transform3D
 var _bob_time: float = 0.0
+## Physics steps left before collision is switched back on after leaving a vehicle.
+var _collision_restore_steps: int = 0
 
 @onready var body_pivot: Node3D = $BodyPivot
 @onready var body_mesh: Node3D = $BodyPivot/BodyMesh
 @onready var camera_rig: CameraRig = $CameraRig
+@onready var collision_shape: CollisionShape3D = $CollisionShape3D
+@onready var interactor: PlayerInteractor = $Interactor
 
 
 func _ready() -> void:
@@ -91,6 +99,12 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if current_vehicle != null:
+		return  # the vehicle moves us (see follow_seat)
+	if _collision_restore_steps > 0:
+		_collision_restore_steps -= 1
+		if _collision_restore_steps == 0:
+			collision_shape.disabled = false
 	var on_floor := is_on_floor()
 
 	# ---- Timers for forgiving jumps --------------------------------------
@@ -177,6 +191,56 @@ func respawn(at: Transform3D = _spawn_transform) -> void:
 	if has_method("reset_physics_interpolation"):
 		reset_physics_interpolation()
 	respawned.emit()
+
+
+# -------------------------------------------------------------------------
+# Vehicles
+# -------------------------------------------------------------------------
+
+## Called by a vehicle when the player gets in. Hides the player, turns off
+## its collision and input; the vehicle's own camera takes over.
+func enter_vehicle(vehicle: Node3D) -> void:
+	current_vehicle = vehicle
+	input_enabled = false
+	velocity = Vector3.ZERO
+	# Turn collision off IMMEDIATELY (not deferred): the vehicle moves us into
+	# its seat on the next physics step, and a solid player capsule inside the
+	# car would make the physics engine fling the car away.
+	collision_shape.disabled = true
+	body_pivot.visible = false
+	vehicle_entered.emit(vehicle)
+
+
+## Called by the vehicle every physics frame while we are driving.
+func follow_seat(seat: Transform3D) -> void:
+	global_position = seat.origin
+
+
+## Called by a vehicle when the player gets out at `spot` (feet position + facing).
+func exit_vehicle(spot: Transform3D) -> void:
+	var vehicle := current_vehicle
+	current_vehicle = null
+	global_transform = Transform3D(Basis.IDENTITY, spot.origin)
+	velocity = Vector3.ZERO
+	# IMPORTANT: the player is a *kinematic* body. Godot doesn't teleport
+	# kinematic bodies instantly: on the next physics step it MOVES them from
+	# the old spot (the driver's seat, inside the car) to the new one. If our
+	# collision were already back on, that move would sweep through the car
+	# like a battering ram and launch it into the air. So collision stays off
+	# until the teleport step has finished (see _physics_process).
+	_collision_restore_steps = 2
+	body_pivot.visible = true
+	# Face the way the car was facing, and point the camera the same way, so
+	# the view doesn't jump.
+	var fwd := -spot.basis.z
+	var yaw := atan2(-fwd.x, -fwd.z)
+	body_pivot.rotation.y = yaw
+	camera_rig.set_yaw(yaw)
+	camera_rig.camera.current = true
+	if has_method("reset_physics_interpolation"):
+		reset_physics_interpolation()
+	input_enabled = true
+	vehicle_exited.emit(vehicle)
 
 
 func set_spawn_point(t: Transform3D) -> void:

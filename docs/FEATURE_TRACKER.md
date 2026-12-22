@@ -15,19 +15,23 @@
 | First-person camera + smooth switching (V) | ✅ / 🧪 feel | tests + screenshot |
 | HUD (stamina, crosshair, debug panel) | ✅ | screenshots |
 | Respawn on fall | ✅ | tests |
-| Automated test suite | ✅ | 51/51 on 4.7.2 and 4.3 |
+| Automated test suite | ✅ | 51 M1 checks (107 in total with M2) on 4.7.2 and 4.3 |
 | Blender configured | 🧪 | instructions in SETUP_GUIDE §7 (not testable here) |
 
-## Phase 2 — Vehicles (next)
-| Feature | Status |
-|---|---|
-| Interaction system (E to interact) | ⬜ |
-| First drivable car (VehicleBody3D) | ⬜ |
-| Enter / exit vehicle | ⬜ |
-| Chase camera + first-person/hood camera | ⬜ |
-| Driving physics tuning (accel, brake, steering, suspension) | ⬜ |
-| Basic speedometer HUD | ⬜ |
-| Garage (store / retrieve) | ⬜ |
+## Phase 2 — Vehicles
+| Feature | Status | Verified by |
+|---|---|---|
+| Interaction system (E to interact, reusable `Interactable`) | ✅ | tests: prompt appears/disappears, E enters |
+| First drivable car: Aster Civic Line (VehicleBody3D + VehicleData) | ✅ / 🧪 feel | tests + screenshots |
+| Enter / exit vehicle (driver side, passenger side if blocked, speed limit) | ✅ | tests |
+| Chase camera (orbit, recentre, look-behind, collision) + bonnet camera (V) | ✅ / 🧪 feel | tests + screenshots |
+| Driving physics tuning (accel, brake, steering, suspension, handbrake, reverse) | ✅ / 🧪 feel | tests: 0–100 8.9 s, 100–0 38.6 m, no rollover |
+| Speedometer + gear HUD | ✅ | tests + screenshots |
+| Flip upright (R) | ✅ | tests |
+| Godot Physics vs Jolt measured | ✅ | DEVLOG M2: staying on Godot Physics |
+| Garage (store / retrieve) | ⬜ | planned for a later Phase 2 milestone |
+| Engine sound | ⬜ | planned |
+| More vehicles / damage | ⬜ | later milestones |
 
 ## Phase 3–8
 | Phase | Status |

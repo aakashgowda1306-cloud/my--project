@@ -58,6 +58,27 @@ theme_override_font_sizes/font_size = 13
 text = "STAMINA"
 horizontal_alignment = 1
 
+[node name="PromptLabel" type="Label" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -110.0
+offset_right = 250.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "[E]  Interact"
+horizontal_alignment = 1
+
 [node name="Crosshair" type="ColorRect" parent="Root"]
 visible = false
 layout_mode = 1

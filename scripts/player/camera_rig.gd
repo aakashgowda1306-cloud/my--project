@@ -83,6 +83,17 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Mouse capture works in every situation (on foot or driving)...
+	if event.is_action_pressed("ui_release_mouse"):
+		release_mouse()
+		return
+	if event is InputEventMouseButton and event.pressed \
+			and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		capture_mouse()
+		return
+	# ...but looking, zooming and V only apply while this camera is in use.
+	if not camera.current:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion := event as InputEventMouseMotion
 		var y_sign := -1.0 if invert_y else 1.0
@@ -93,11 +104,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		tp_distance = clampf(tp_distance - tp_zoom_step, tp_min_distance, tp_max_distance)
 	elif event.is_action_pressed("camera_zoom_out") and not first_person:
 		tp_distance = clampf(tp_distance + tp_zoom_step, tp_min_distance, tp_max_distance)
-	elif event.is_action_pressed("ui_release_mouse"):
-		release_mouse()
-	elif event is InputEventMouseButton and event.pressed \
-			and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		capture_mouse()
 
 
 func _process(delta: float) -> void:

@@ -7,6 +7,8 @@ extends CanvasLayer
 ##   * Debug panel (top left, toggle with F3): FPS, position, speed, state, camera.
 ##   * Controls help (bottom left).
 ##   * "Click to play" hint whenever the mouse is not captured.
+##   * "[E] Enter ..." prompt when something interactable is in reach.
+##   The on-foot parts hide while driving (the vehicle HUD takes over).
 ##
 ## The HUD finds the player through the "player" group, so it does not need a
 ## hard-coded path and keeps working if the scene tree is rearranged.
@@ -16,6 +18,8 @@ extends CanvasLayer
 @onready var stamina_bar: ProgressBar = $Root/StaminaBar
 @onready var crosshair: Control = $Root/Crosshair
 @onready var mouse_hint: Control = $Root/MouseHint
+@onready var prompt_label: Label = $Root/PromptLabel
+@onready var help_label: Control = $Root/HelpLabel
 
 var _player: PlayerController
 var _fill_style: StyleBoxFlat
@@ -43,6 +47,7 @@ func _find_player() -> void:
 		return
 	_player.stamina_changed.connect(_on_stamina_changed)
 	_player.exhausted_changed.connect(_on_exhausted_changed)
+	_player.interactor.focus_changed.connect(_on_interact_focus_changed)
 	_on_stamina_changed(_player.stamina, _player.max_stamina)
 
 
@@ -56,8 +61,24 @@ func _process(_delta: float) -> void:
 	if _player == null:
 		return
 	var rig := _player.camera_rig
-	crosshair.visible = rig.blend > 0.9
-	if debug_panel.visible:
+	var on_foot := _player.current_vehicle == null
+	crosshair.visible = on_foot and rig.blend > 0.9
+	stamina_bar.visible = on_foot
+	help_label.visible = on_foot
+	if debug_panel.visible and not on_foot:
+		var car := _player.current_vehicle as VehicleController
+		var cp := car.global_position
+		debug_label.text = "AFTERLIGHT  %s   |  Godot %s\nFPS: %d\nVehicle: %s\nPosition: %.1f, %.1f, %.1f\nSpeed: %.1f km/h   Gear: %s\nUpright: %.2f\nCamera: %s" % [
+			ProjectSettings.get_setting("application/config/version", ""),
+			Engine.get_version_info().string,
+			Engine.get_frames_per_second(),
+			car.data.manufacturer + " " + car.data.display_name if car.data else car.name,
+			cp.x, cp.y, cp.z,
+			car.get_speed_kmh(), car.get_gear_label(),
+			car.global_basis.y.y,
+			"BONNET" if car.vehicle_camera.hood_view else "CHASE",
+		]
+	elif debug_panel.visible:
 		var p := _player.global_position
 		debug_label.text = "AFTERLIGHT  %s   |  Godot %s\nFPS: %d\nPosition: %.1f, %.1f, %.1f\nSpeed: %.2f m/s\nState: %s%s\nStamina: %d / %d\nCamera: %s (yaw %d°, pitch %d°)" % [
 			ProjectSettings.get_setting("application/config/version", ""),
@@ -80,3 +101,9 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 
 func _on_exhausted_changed(exhausted: bool) -> void:
 	_fill_style.bg_color = STAMINA_EXHAUSTED if exhausted else STAMINA_OK
+
+
+func _on_interact_focus_changed(target: Interactable) -> void:
+	prompt_label.visible = target != null
+	if target:
+		prompt_label.text = "[E]  %s" % target.prompt_text

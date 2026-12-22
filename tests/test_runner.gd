@@ -24,7 +24,8 @@ func _initialize() -> void:
 
 
 func _run_all() -> void:
-	print("\n===== AFTERLIGHT Phase 1 tests (Godot %s) =====" % Engine.get_version_info().string)
+	print("\n===== AFTERLIGHT tests (Godot %s) =====" % Engine.get_version_info().string)
+	print("  --- Player & camera tests (M1) ---")
 	await _test_project_configuration()
 	await _test_main_scene_loads()
 	if _player == null:
@@ -43,6 +44,8 @@ func _run_all() -> void:
 	await _test_camera_toggle_back_to_third_person()
 	await _test_spring_arm_pulls_in_under_overhang()
 	await _test_respawn_when_falling_out_of_world()
+	# Milestone 2 — vehicles (see tests/vehicle_tests.gd)
+	await preload("res://tests/vehicle_tests.gd").new(self).run()
 	_finish()
 
 
@@ -268,7 +271,7 @@ func _test_respawn_when_falling_out_of_world() -> void:
 func check(condition: bool, description: String, detail: String = "") -> void:
 	if condition:
 		_passed += 1
-		print("  PASS  %s" % description)
+		print("  PASS  %s%s" % [description, ("  (" + detail + ")") if detail != "" else ""])
 	else:
 		_failed += 1
 		printerr("  FAIL  %s  %s" % [description, ("(" + detail + ")") if detail != "" else ""])
