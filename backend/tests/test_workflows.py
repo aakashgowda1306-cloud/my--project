@@ -231,3 +231,37 @@ def test_incident_comments_and_creation(client, learner):
     assert created.status_code == 201 and created.json()["stage"] == "alert_received"
     c = client.post(f"{API}/incidents/{created.json()['id']}/comments", json={"note": "Opened case"}, headers=h)
     assert c.status_code == 201 and c.json()["to_stage"] is None
+
+
+# ---------------------------------------------------------------- Incident evidence attachments
+def test_attach_evidence_to_incident_and_report(client, learner, other_learner):
+    h = learner["headers"]
+    inc = client.get(f"{API}/incidents", headers=h).json()["items"][0]
+    ev = client.get(f"{API}/forensics/evidence", headers=h).json()[0]
+    r = client.post(f"{API}/incidents/{inc['id']}/evidence", json={"evidence_id": ev["id"], "note": "Shows the attempts"},
+                    headers=h)
+    assert r.status_code == 201
+    again = client.post(f"{API}/incidents/{inc['id']}/evidence", json={"evidence_id": ev["id"]}, headers=h)
+    assert again.status_code == 409
+    detail = client.get(f"{API}/incidents/{inc['id']}", headers=h).json()
+    assert [e["id"] for e in detail["evidence"]] == [ev["id"]]
+    assert any(u["note"] == "Evidence attached" for u in detail["updates"])
+    assert ev["sha256"] in client.get(f"{API}/incidents/{inc['id']}/report", headers=h).text
+
+    # Another learner can neither see nor change this attachment.
+    o = other_learner["headers"]
+    assert client.post(f"{API}/incidents/{inc['id']}/evidence", json={"evidence_id": ev["id"]}, headers=o).status_code == 404
+    assert client.delete(f"{API}/incidents/{inc['id']}/evidence/{ev['id']}", headers=o).status_code == 404
+
+    assert client.delete(f"{API}/incidents/{inc['id']}/evidence/{ev['id']}", headers=h).status_code == 200
+    assert client.get(f"{API}/incidents/{inc['id']}", headers=h).json()["evidence"] == []
+
+
+def test_rls_blocks_attaching_to_someone_elses_incident(client, learner, other_learner):
+    from app.db import user_connection
+
+    victim_incident = client.get(f"{API}/incidents", headers=learner["headers"]).json()["items"][0]["id"]
+    with pytest.raises(Exception) as exc, user_connection({"sub": other_learner["id"], "role": "authenticated"}) as conn:
+        conn.execute(text("""insert into public.incident_evidence (incident_id, evidence_id, user_id)
+                             select :i, id, auth.uid() from public.evidence_items limit 1"""), {"i": victim_incident})
+    assert "row-level security" in str(exc.value)

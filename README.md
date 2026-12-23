@@ -7,21 +7,21 @@ lessons with hands-on labs (SOC, SIEM, Digital Forensics, Network Security, Inci
 built on the logs, evidence and incidents of **ExampleCorp**, a fictional company. All lab data
 is synthetic. See [docs/LAB_SAFETY.md](docs/LAB_SAFETY.md).
 
-> **Status: MVP in progress.** Landing page, registration/sign-in, onboarding, dashboard, Academy,
-> SOC Operations Centre and SIEM Lab work end to end. Forensics, Network and Incident Response have
-> working APIs; their screens are next. See [docs/DEVELOPMENT_TRACKER.md](docs/DEVELOPMENT_TRACKER.md).
+> **Status: MVP in progress.** Landing page, registration/sign-in, onboarding, dashboard, Academy and
+> all five labs (SOC, SIEM, Digital Forensics, Network Security, Incident Response) work end to end.
+> Achievements, profile, settings and the administrator dashboard are next. See [docs/DEVELOPMENT_TRACKER.md](docs/DEVELOPMENT_TRACKER.md).
 
 ## What exists today
 
 | Area | State |
 |------|-------|
-| Database (28 tables, RLS on all) | Built, tested locally |
+| Database (29 tables, RLS on all) | Built, tested locally |
 | Synthetic SIEM dataset | 352 events, deterministic, private/documentation IPs only |
 | Detection engine | 10 rules mapped to MITRE ATT&CK, 18 alerts, exact counts tested |
 | REST API (FastAPI) | Auth (local mode), Academy, SOC, SIEM, investigations, forensics, network, incidents, admin |
 | Academy content | 3 courses, 8 lessons, 24 quiz questions, 10 graded labs |
-| Tests | 72 passing (see tracker for the report) |
-| Web frontend (Next.js 16) | Landing, auth, onboarding, dashboard, Academy, SOC, SIEM — 28/28 browser checks pass |
+| Tests | 74 backend + 49 browser checks passing (see tracker) |
+| Web frontend (Next.js 16) | Landing, auth, onboarding, dashboard, Academy and all five labs |
 | Deployment | Not started |
 
 ## Repository layout
@@ -79,8 +79,9 @@ npm run dev
 Run the tests (they create and destroy their own `cybersec_academy_test` database):
 
 ```bash
-cd backend && pytest                 # 72 API, database and security tests
+cd backend && pytest                 # 74 API, database and security tests
 node tests/e2e/mvp-smoke.cjs         # 28 browser checks (API + web app must be running)
+node tests/e2e/labs-smoke.cjs        # 21 browser checks for Forensics, Network, Incident Response
 ```
 
 ## Using Supabase instead of local Postgres
@@ -100,3 +101,4 @@ frontend or into Git.
 * [Lab safety boundary](docs/LAB_SAFETY.md)
 * [Learning notes 01: database security, synthetic data, detections](docs/learning/01-foundations.md)
 * [Learning notes 02: the frontend and keeping your login safe](docs/learning/02-frontend-auth.md)
+* [Learning notes 03: hashing in the browser, adding a table safely](docs/learning/03-lab-screens.md)

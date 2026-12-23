@@ -61,8 +61,9 @@ export interface DetectionRule {
 }
 
 export interface Investigation {
-  id: string; kind: string; alert_id: number | null; title: string; status: string; summary: string | null;
-  created_at: string; updated_at: string; notes?: { id: string; body: string; created_at: string }[];
+  id: string; kind: string; alert_id: number | null; case_ref: string | null; title: string; status: string;
+  summary: string | null; created_at: string; updated_at: string;
+  notes?: { id: string; body: string; created_at: string; evidence_id: string | null }[];
 }
 
 export interface AlertDetail extends AlertRow {

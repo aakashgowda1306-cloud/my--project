@@ -55,6 +55,11 @@ class Comment(BaseModel):
     note: str = Field(min_length=1, max_length=5000)
 
 
+class EvidenceAttach(BaseModel):
+    evidence_id: UUID
+    note: str | None = Field(default=None, max_length=1000)
+
+
 @router.get("")
 def list_incidents(conn: Connection = Depends(get_db)) -> dict:
     conn.execute(text("select public.ensure_lab_workspace()"))
@@ -82,6 +87,12 @@ def get_incident(incident_id: UUID, conn: Connection = Depends(get_db)) -> dict:
                      {"id": incident_id}, what="Incident")
     inc["updates"] = rows(conn, "select * from public.incident_updates where incident_id = :id order by created_at, id",
                           {"id": incident_id})
+    inc["evidence"] = rows(conn, """
+        select e.id, e.label, e.evidence_type, e.case_ref, e.sha256, ie.note, ie.attached_at
+        from public.incident_evidence ie join public.evidence_items e on e.id = ie.evidence_id
+        where ie.incident_id = :id order by ie.attached_at""", {"id": incident_id})
+    inc["related_alert"] = one(conn, "select id, rule_id, title, severity from public.generated_alerts where id = :a",
+                               {"a": inc["related_alert_id"]}) if inc["related_alert_id"] else None
     pos = STAGES.index(inc["stage"])
     inc["workflow"] = {"position": pos + 1, "total": len(STAGES),
                        "next_stage": STAGES[pos + 1] if pos + 1 < len(STAGES) else None,
@@ -122,6 +133,30 @@ def comment(incident_id: UUID, body: Comment, conn: Connection = Depends(get_db)
                         values (:id, auth.uid(), :note) returning *""", {"id": incident_id, "note": body.note})
 
 
+@router.post("/{incident_id}/evidence", status_code=201)
+def attach_evidence(incident_id: UUID, body: EvidenceAttach, conn: Connection = Depends(get_db)) -> dict:
+    one_or_404(conn, "select id from public.incidents where id = :id and owner_id = auth.uid()",
+               {"id": incident_id}, what="Incident")
+    one_or_404(conn, "select id from public.evidence_items where id = :e", {"e": body.evidence_id}, what="Evidence")
+    row = one(conn, """insert into public.incident_evidence (incident_id, evidence_id, user_id, note)
+                       values (:i, :e, auth.uid(), :n) on conflict (incident_id, evidence_id) do nothing returning *""",
+              {"i": incident_id, "e": body.evidence_id, "n": body.note})
+    if row is None:
+        raise HTTPException(409, "That evidence is already attached to this incident")
+    conn.execute(text("insert into public.incident_updates (incident_id, user_id, note) values (:i, auth.uid(), :n)"),
+                 {"i": incident_id, "n": "Evidence attached"})
+    return row
+
+
+@router.delete("/{incident_id}/evidence/{evidence_id}")
+def detach_evidence(incident_id: UUID, evidence_id: UUID, conn: Connection = Depends(get_db)) -> dict:
+    deleted = conn.execute(text("""delete from public.incident_evidence where incident_id = :i and evidence_id = :e"""),
+                           {"i": incident_id, "e": evidence_id}).rowcount
+    if not deleted:
+        raise HTTPException(404, "Attachment not found")
+    return {"detached": True}
+
+
 @router.get("/{incident_id}/report", response_class=PlainTextResponse)
 def report(incident_id: UUID, conn: Connection = Depends(get_db)) -> str:
     inc = get_incident(incident_id, conn)
@@ -153,5 +188,9 @@ def report(incident_id: UUID, conn: Connection = Depends(get_db)) -> str:
         section("Resolution", inc["resolution_summary"]),
         section("Lessons learned", inc["lessons_learned"]),
         section("Recommendations", inc["recommendations"]),
+        "## Evidence attached\n",
+        "\n".join(f"- **{e['label']}** ({e['evidence_type'].replace('_', ' ')}, {e['case_ref']}) — SHA-256 `{e['sha256']}`"
+                  + (f" — {e['note']}" if e["note"] else "") for e in inc["evidence"]) or "_No evidence attached._",
+        "",
         "## Timeline of updates\n", "| Time | From | To | Note |", "|---|---|---|---|", history, "",
     ])

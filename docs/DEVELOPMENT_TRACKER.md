@@ -1,6 +1,6 @@
 # Development tracker
 
-Last updated: 2026-11-27 (session 2)
+Last updated: 2026-12-23 (session 3)
 
 ## Phase status
 
@@ -14,16 +14,16 @@ Last updated: 2026-11-27 (session 2)
 | 06 FastAPI backend | **Done for MVP scope** | All MVP routes implemented and tested |
 | 07 SOC Operations Centre | **MVP done** | `/soc/overview`, metrics computed from data |
 | 08 SIEM Investigation Lab | **MVP done** | 352 events, search/filter/paging, 10 rules, live rule runs, alerts, investigations |
-| 09 Digital Forensics Lab | Backend done, UI next | 5 evidence files, hashes, chain of custody, timeline, hash demo |
-| 10 Network Security Lab | Backend done, UI next | Topology, packet walkthrough, traffic records, subnet calculator, 3 labs |
-| 11 Incident Response Centre | Backend done, UI next | 9-stage workflow enforced in the database, updates, reports |
+| 09 Digital Forensics Lab | **MVP done** | Evidence inventory, in-browser SHA-256 verification, chain of custody, timeline, case notes, downloadable case report, 2 labs | 5 evidence files, hashes, chain of custody, timeline, hash demo |
+| 10 Network Security Lab | **MVP done** | Interactive topology, TCP handshake walkthrough, traffic analysis chart, firewall-rule concepts with default-deny assessment, subnet calculator, 3 labs | Topology, packet walkthrough, traffic records, subnet calculator, 3 labs |
+| 11 Incident Response Centre | **MVP done** | Incident list/creation, 9-stage workflow with required documentation, analyst assignment, evidence attachments (migration 0004), recommendations, updates, post-incident report | 9-stage workflow enforced in the database, updates, reports |
 | 12 Cybersecurity Academy | **MVP done** (catalogue, course, lesson, quiz, inline graded exercise) | 3 of 14 learning paths have lessons; the other 11 are not yet written |
 | 13 Educational video experience | Not started | |
 | 14 Testing and security review | Ongoing | 72 automated tests; full review planned after frontend |
 | 15 Cloud deployment | Not started | Needs Supabase + Vercel access and your approval |
 | 16 Public introduction and portfolio | Not started | |
 
-**Current phase:** 09–11 lab screens (Forensics, Network, Incident Response) + profile, settings, achievements, admin.
+**Current phase:** remaining screens: Achievements, Profile, Settings, Administrator dashboard, Learning analytics.
 **Next milestone:** every one of the 20 screens working end to end; then Supabase + staging deployment.
 
 ## Test report (2026-11-27)
@@ -51,6 +51,17 @@ closed as expected activity, live rule run; dashboard counters update; proxy rej
 console errors or failed requests during normal use**. Screenshots: `docs/screenshots/app-*.png`.
 
 Frontend lint (`npm run lint`) clean; production build (`npm run build`) succeeds.
+
+### Lab screens browser test (session 3)
+
+Command: `node tests/e2e/labs-smoke.cjs`. Result: **21/21 checks passed**: browser-side SHA-256 matches the recorded
+evidence hash; file contents and chain of custody shown; case note linked to evidence; case report download contains
+hashes, timeline and notes; timeline reconstruction; Web Crypto SHA-256 of `abc` equals the standard test vector;
+forensics exercise graded; topology node details; packet walkthrough; beacon-hunt exercise solved from the traffic
+view; default-deny firewall policy; subnet calculator; incident recommendation; containment blocked until impact
+assessment saved; workflow advance; evidence attach, analyst assignment, comment; post-incident report download;
+no console errors or failed requests; no horizontal overflow on Pixel 7 for all three labs. The 28-check MVP test was
+re-run with no regressions. Backend: **74 passed** (2 new tests for evidence attachments and their RLS).
 
 Not yet tested: formal accessibility audit (axe), Supabase-hosted RLS, deployment smoke tests.
 

@@ -1,11 +1,12 @@
 "use client";
 
-import { CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ApiError, apiSend, useApi } from "@/lib/api";
+import { LabAnswerForm } from "@/components/lab-panel";
 import { ErrorState, Loading } from "@/components/ui";
 
 type Lesson = {
@@ -67,21 +68,6 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
 }
 
 function Exercise({ exercise }: { exercise: Lesson["exercises"][number] }) {
-  type Lab = { answer_fields: { name: string; label: string }[] };
-  type Graded = { score: number; max_score: number; is_correct: boolean; feedback: { field: string; is_correct: boolean }[]; explanation: string | null };
-  const lab = useApi<Lab>(exercise.lab_slug ? `labs/${exercise.lab_slug}` : null);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [result, setResult] = useState<Graded | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault(); setBusy(true); setErr(null);
-    try { setResult(await apiSend<Graded>(`labs/${exercise.lab_slug}/submit`, "POST", { answers })); }
-    catch (x) { setErr(x instanceof ApiError ? x.message : "Could not check your answer."); }
-    finally { setBusy(false); }
-  }
-
   return (
     <section className="panel mt-8" aria-labelledby={`ex-${exercise.id}`}>
       <span className="sim-badge">Practical exercise · simulated data</span>
@@ -93,32 +79,7 @@ function Exercise({ exercise }: { exercise: Lesson["exercises"][number] }) {
         <dt className="text-faint">Safety restrictions</dt><dd>{exercise.safety_restrictions}</dd>
       </dl>
       <div className="prose-lesson mt-2 text-sm"><ReactMarkdown>{exercise.instructions_md}</ReactMarkdown></div>
-      {lab.data && (
-        <form onSubmit={submit} className="mt-3 flex flex-col gap-3">
-          {lab.data.answer_fields.map((f) => {
-            const fb = result?.feedback.find((x) => x.field === f.name);
-            return (
-              <div key={f.name}>
-                <label htmlFor={`${exercise.id}-${f.name}`} className="label">{f.label}</label>
-                <div className="flex items-center gap-2">
-                  <input id={`${exercise.id}-${f.name}`} className="input font-mono" required maxLength={120}
-                         value={answers[f.name] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.name]: e.target.value })} />
-                  {fb && (fb.is_correct ? <CheckCircle2 className="shrink-0 text-cyan" aria-label="Correct" />
-                                        : <XCircle className="shrink-0 text-sev-critical" aria-label="Not correct yet" />)}
-                </div>
-              </div>
-            );
-          })}
-          <button className="btn-primary self-start" disabled={busy}>{busy ? "Checking…" : "Check my answer"}</button>
-        </form>
-      )}
-      {err && <div className="mt-3"><ErrorState message={err} /></div>}
-      {result && (
-        <div role="status" className={`mt-3 rounded-lg p-3 text-sm ${result.is_correct ? "bg-cyan/10" : "bg-sev-medium/10"}`}>
-          <b>{result.is_correct ? "Correct." : `Not quite: ${result.score}/${result.max_score}.`}</b>{" "}
-          {result.is_correct ? result.explanation : "Fields marked with a cross need another look. Use the lab data to check."}
-        </div>
-      )}
+      {exercise.lab_slug && <LabAnswerForm slug={exercise.lab_slug} />}
     </section>
   );
 }

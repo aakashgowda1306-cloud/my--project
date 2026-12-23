@@ -22,9 +22,9 @@ const NAV: { group: string; items: NavItem[] }[] = [
   { group: "Labs", items: [
     { href: "/soc", label: "SOC Operations", icon: Monitor, ready: true },
     { href: "/siem", label: "SIEM Lab", icon: Search, ready: true },
-    { href: "/forensics", label: "Forensics Lab", icon: FlaskConical, ready: false },
-    { href: "/network", label: "Network Lab", icon: Network, ready: false },
-    { href: "/incidents", label: "Incident Response", icon: Shield, ready: false },
+    { href: "/forensics", label: "Forensics Lab", icon: FlaskConical, ready: true },
+    { href: "/network", label: "Network Lab", icon: Network, ready: true },
+    { href: "/incidents", label: "Incident Response", icon: Shield, ready: true },
   ] },
   { group: "You", items: [
     { href: "/achievements", label: "Achievements", icon: Award, ready: false },
