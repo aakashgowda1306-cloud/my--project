@@ -70,3 +70,22 @@ export type CheckResponse = {
   playerToken?: string;
   streak?: number;
 };
+
+export type NicknameResponse = { nickname: string };
+
+export type BoardName = 'today' | 'week' | 'streaks';
+
+export type LeaderboardResponse = {
+  board: BoardName;
+  rows: { rank: number; nickname: string; value: number }[];
+  me: { rank: number; nickname: string; value: number } | null;
+};
+
+export type ArchiveDay = {
+  date: string;
+  day: number;
+  rerun: boolean;
+  challenges: { slot: Slot; title: string; scene: Scene; status: SlotStatus }[];
+};
+
+export type ArchiveResponse = { days: ArchiveDay[] };

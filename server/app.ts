@@ -1,14 +1,14 @@
 import { Hono, type Context } from 'hono';
 import type { DatabaseSync } from 'node:sqlite';
-import { SLOTS, type Answer, type CheckResponse, type DayResponse, type MeSummary, type Slot, type TodayResponse } from '../shared/types.js';
+import { SLOTS, type Answer, type ArchiveResponse, type LeaderboardResponse, type NicknameResponse, type CheckResponse, type DayResponse, type MeSummary, type Slot, type TodayResponse } from '../shared/types.js';
 import type { Challenge } from './content/schema.js';
 import { setFor } from './schedule.js';
 import { check, InvalidAnswer, publicView } from './puzzle.js';
 import { applySolve, effectiveStreak, xpFor } from './scoring.js';
-import { createPlayer, findByToken, saveStreak, type Player } from './players.js';
-import { getAttempt, recordSolve, recordWrong, statusFor, totalXp } from './attempts.js';
+import { createPlayer, findByToken, saveStreak, setNickname, type Player } from './players.js';
+import { boardStreaks, boardToday, boardWeek, getAttempt, rankOf, recordSolve, recordWrong, statusFor, totalXp } from './attempts.js';
 import { createLimiter } from './rateLimit.js';
-import { gameDate, isValidGameDate, secondsUntilRollover, type GameDate } from './time.js';
+import { addDays, daysBetween, gameDate, isValidGameDate, secondsUntilRollover, weekStart, type GameDate } from './time.js';
 
 export type Deps = {
   db: DatabaseSync;
@@ -174,6 +174,82 @@ export function createApp(deps: Deps): Hono {
         ...(streak !== undefined ? { streak } : {}),
       }),
     );
+  });
+
+  app.put('/api/me/nickname', async (c) => {
+    const player = playerOf(c);
+    if (!player) return c.json({ error: 'unauthorized' }, 401);
+    let nickname: unknown;
+    try {
+      nickname = ((await c.req.json()) as { nickname?: unknown } | null)?.nickname;
+    } catch {
+      nickname = undefined;
+    }
+    if (typeof nickname !== 'string') return c.json({ error: 'nickname_length' }, 400);
+    const result = setNickname(db, player.id, nickname, gameDate(deps.now()));
+    if (result === 'taken') return c.json({ error: 'nickname_taken' }, 409);
+    if (result === 'too_soon') return c.json({ error: 'rename_too_soon' }, 429);
+    if (result !== 'ok') return c.json({ error: `nickname_${result}` }, 400);
+    const body: NicknameResponse = { nickname: nickname.trim() };
+    return c.json(body);
+  });
+
+  app.get('/api/me', (c) => {
+    const summary = me(playerOf(c), gameDate(deps.now()));
+    return summary ? c.json(summary) : c.json({ error: 'unauthorized' }, 401);
+  });
+
+  app.get('/api/leaderboard', (c) => {
+    const board = c.req.query('board');
+    const today = gameDate(deps.now());
+    const player = playerOf(c);
+    let rows: { nickname: string; value: number }[];
+    let mine: { rank: number; value: number } | null = null;
+    const id = player?.id ?? -1;
+    if (board === 'today') {
+      rows = boardToday(db, today).map((r) => ({ nickname: r.nickname, value: r.xp }));
+      mine = rankOf(db, 'today', id, { date: today });
+    } else if (board === 'week') {
+      const range = { from: weekStart(today), to: today };
+      rows = boardWeek(db, range.from, range.to).map((r) => ({ nickname: r.nickname, value: r.xp }));
+      mine = rankOf(db, 'week', id, range);
+    } else if (board === 'streaks') {
+      rows = boardStreaks(db, today).map((r) => ({ nickname: r.nickname, value: r.streak }));
+      mine = rankOf(db, 'streaks', id, { today });
+    } else {
+      return c.json({ error: 'invalid_board' }, 400);
+    }
+    const body: LeaderboardResponse = {
+      board,
+      rows: rows.map((r, i) => ({ rank: i + 1, ...r })),
+      me: player?.nickname && mine ? { ...mine, nickname: player.nickname } : null,
+    };
+    return c.json(body);
+  });
+
+  app.get('/api/archive', (c) => {
+    const today = gameDate(deps.now());
+    const player = playerOf(c);
+    const dates: string[] = [];
+    for (let d = addDays(today, -1); daysBetween(launchDate, d) >= 0; d = addDays(d, -1)) dates.push(d);
+    const statuses = player ? statusFor(db, player.id, dates) : {};
+    const days = dates.flatMap((date) => {
+      const set = setFor(date, launchDate, content.schedule);
+      if (!set) return [];
+      return [
+        {
+          date,
+          day: set.day,
+          rerun: set.rerun,
+          challenges: SLOTS.map((slot) => {
+            const ch = content.challenges.get(set.ids[slot])!;
+            return { slot, title: ch.title, scene: ch.scene, status: statuses[date]?.[slot] ?? 'new' };
+          }),
+        },
+      ];
+    });
+    const body: ArchiveResponse = { days };
+    return c.json(body);
   });
 
   return app;
