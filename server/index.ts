@@ -25,7 +25,8 @@ const webDir = resolve('web/dist');
 if (existsSync(resolve(webDir, 'index.html'))) {
   const index = readFileSync(resolve(webDir, 'index.html'), 'utf8');
   app.use('*', serveStatic({ root: './web/dist' }));
-  app.get('*', (c) => (c.req.path.startsWith('/api/') ? c.json({ error: 'not_found' }, 404) : c.html(index)));
+  // Unknown /api paths fall through to createApp's JSON notFound handler.
+  app.get('*', (c, next) => (c.req.path === '/api' || c.req.path.startsWith('/api/') ? next() : c.html(index)));
 }
 
 serve({ fetch: app.fetch, port: config.port }, (info) => {

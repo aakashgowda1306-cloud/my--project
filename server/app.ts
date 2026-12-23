@@ -252,5 +252,10 @@ export function createApp(deps: Deps): Hono {
     return c.json(body);
   });
 
+  app.notFound((c) => {
+    const path = c.req.path;
+    return path === '/api' || path.startsWith('/api/') ? c.json({ error: 'not_found' }, 404) : c.text('404 Not Found', 404);
+  });
+
   return app;
 }

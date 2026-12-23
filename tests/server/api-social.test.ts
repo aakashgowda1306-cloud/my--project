@@ -202,3 +202,18 @@ describe('GET /api/archive', () => {
     expect(body.days[0].challenges.every((c: { status: string }) => c.status === 'new')).toBe(true);
   });
 });
+
+describe('unknown API paths', () => {
+  it('return JSON 404 for any method, while non-API paths keep the default 404', async () => {
+    const { app } = setup();
+    for (const [method, path] of [['GET', '/api/nope'], ['POST', '/api/nope'], ['PUT', '/api/nope/deeper'], ['DELETE', '/api']] as const) {
+      const res = await app.request(path, { method });
+      expect(res.status, `${method} ${path}`).toBe(404);
+      expect(res.headers.get('content-type')).toMatch(/application\/json/);
+      expect(await res.json()).toEqual({ error: 'not_found' });
+    }
+    const other = await app.request('/something');
+    expect(other.status).toBe(404);
+    expect(other.headers.get('content-type')).not.toMatch(/application\/json/);
+  });
+});
