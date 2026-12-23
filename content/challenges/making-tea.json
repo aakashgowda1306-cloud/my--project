@@ -1,0 +1,42 @@
+{
+  "id": "making-tea",
+  "title": "Making Tea",
+  "difficulty": "easy",
+  "format": "arrange",
+  "scene": "home",
+  "scenario": "You are making one cup of tea. The cup already has a tea bag in it. In your house the milk always goes in last, after the tea bag has been taken out.",
+  "concepts": [
+    "sequence",
+    "dependency"
+  ],
+  "steps": [
+    {
+      "id": "a",
+      "text": "Fill the kettle and switch it on."
+    },
+    {
+      "id": "b",
+      "text": "Wait until the water boils."
+    },
+    {
+      "id": "c",
+      "text": "Pour the hot water into the cup."
+    },
+    {
+      "id": "d",
+      "text": "Wait 3 minutes, then take out the tea bag."
+    },
+    {
+      "id": "e",
+      "text": "Add the milk."
+    }
+  ],
+  "hints": {
+    "a": "Nothing can be heated until there is water to heat.",
+    "b": "You cannot use the water until it is ready.",
+    "c": "The tea bag needs hot water on it before it can do its job.",
+    "d": "Give the tea time to brew before anything is removed.",
+    "e": "The scenario says what comes last."
+  },
+  "explanation": "Some steps depend on others finishing first, so the order is forced. You cannot pour what is not boiled, or remove a bag that has not brewed. Spotting these dependencies is the first step in turning a real task into a sequence."
+}

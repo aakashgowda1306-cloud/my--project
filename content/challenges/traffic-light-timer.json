@@ -1,0 +1,42 @@
+{
+  "id": "traffic-light-timer",
+  "title": "Traffic Light Timer",
+  "difficulty": "easy",
+  "format": "arrange",
+  "scene": "road",
+  "scenario": "A junction light cycles forever. Drivers must always get a yellow warning before red. Pedestrians may cross only while the light is red. The cycle begins with green.",
+  "concepts": [
+    "sequence",
+    "loop"
+  ],
+  "steps": [
+    {
+      "id": "a",
+      "text": "Turn the light green and keep it for 30 seconds."
+    },
+    {
+      "id": "b",
+      "text": "Switch to yellow for 5 seconds."
+    },
+    {
+      "id": "c",
+      "text": "Switch to red and show the walk sign for 40 seconds."
+    },
+    {
+      "id": "d",
+      "text": "Hide the walk sign."
+    },
+    {
+      "id": "e",
+      "text": "Go back to the first step and repeat."
+    }
+  ],
+  "hints": {
+    "a": "The scenario says where the cycle begins.",
+    "b": "Drivers need a warning before they must stop.",
+    "c": "Pedestrians get their turn while cars are stopped.",
+    "d": "The walk sign should not stay on once cars may move again.",
+    "e": "A light that runs only once is not much use."
+  },
+  "explanation": "A traffic light is a sequence that repeats. Each step has to happen in a fixed order, and the last step sends the process back to the start, which is a loop. Safety rules such as yellow before red are constraints on that order."
+}

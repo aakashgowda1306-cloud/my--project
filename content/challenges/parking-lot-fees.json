@@ -1,0 +1,40 @@
+{
+  "id": "parking-lot-fees",
+  "title": "Parking Lot Fees",
+  "difficulty": "medium",
+  "format": "pick",
+  "variant": "predict",
+  "scene": "road",
+  "scenario": "A parking lot charges ₹20 for the first hour. Every additional hour, or any part of an hour, costs ₹10 more. Meera parks her car for 3 hours and 10 minutes.",
+  "concepts": [
+    "counter",
+    "rounding",
+    "condition"
+  ],
+  "question": "How much does the attendant charge Meera?",
+  "options": [
+    {
+      "id": "a",
+      "text": "₹40"
+    },
+    {
+      "id": "b",
+      "text": "₹50"
+    },
+    {
+      "id": "c",
+      "text": "₹60"
+    },
+    {
+      "id": "d",
+      "text": "₹30"
+    }
+  ],
+  "answer": "b",
+  "optionHints": {
+    "a": "Look again at the words 'any part of an hour'. What happens to the extra 10 minutes?",
+    "c": "Only the first hour costs ₹20. Later hours have a different price.",
+    "d": "Does this total include the more expensive first hour?"
+  },
+  "explanation": "Partial hours round up, so 3 hours 10 minutes is billed as 4 hours: one first hour at ₹20 plus three extra hours at ₹10. Rounding up and a different price for the first unit are both easy to miss, which is why edge cases like the leftover 10 minutes matter."
+}

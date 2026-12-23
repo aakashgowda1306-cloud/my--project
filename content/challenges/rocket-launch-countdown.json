@@ -1,0 +1,49 @@
+{
+  "id": "rocket-launch-countdown",
+  "title": "Rocket Launch Countdown",
+  "difficulty": "hard",
+  "format": "arrange",
+  "scene": "launchpad",
+  "scenario": "Mission control runs the countdown for a launch. The crowd must hear every number from 10 down to 1, and nothing may start unless every system reports ready. If any system is not ready, the launch is held and nothing else happens. The engines ignite right after the countdown passes 1.",
+  "concepts": [
+    "condition",
+    "loop",
+    "counter",
+    "ordering"
+  ],
+  "steps": [
+    {
+      "id": "a",
+      "text": "Check that every system reports ready; if one does not, hold the launch and stop here."
+    },
+    {
+      "id": "b",
+      "text": "Once all systems are ready, set the counter to 10."
+    },
+    {
+      "id": "c",
+      "text": "Say the counter's current value aloud."
+    },
+    {
+      "id": "d",
+      "text": "Lower the counter by 1."
+    },
+    {
+      "id": "e",
+      "text": "Check whether the counter has reached 0; if not, go back to saying the value."
+    },
+    {
+      "id": "f",
+      "text": "Ignite the engines and lift off."
+    }
+  ],
+  "hints": {
+    "a": "Is it even safe to begin? Something has to be verified before the clock starts.",
+    "b": "The counter needs a starting value, but only after the go-ahead.",
+    "c": "The crowd is waiting to hear something. What is the first thing they should hear?",
+    "d": "The number has to change for the countdown to make progress.",
+    "e": "Decide whether the countdown is over or whether to repeat.",
+    "f": "What is the whole countdown for?"
+  },
+  "explanation": "A guard condition at the start stops everything early if the situation is unsafe, and a counter drives the loop. The order of saying, lowering and checking decides which numbers the crowd hears, so a swap would skip 10 or announce 0. This is the same shape as many loops: initialise, act, update, test."
+}

@@ -1,0 +1,49 @@
+{
+  "id": "movie-seat-booking",
+  "title": "Movie Seat Booking",
+  "difficulty": "hard",
+  "format": "pick",
+  "variant": "bug",
+  "scene": "phone",
+  "scenario": "A booking app looks along one row of 10 seats for a block of seats side by side. A group of 3 wants to sit together. In this row seats 2, 3 and 5 are free, and seat 4 is already booked. The app offered the group seats 2, 3 and 5, which are not together.",
+  "concepts": [
+    "loop",
+    "counter",
+    "edge case",
+    "debugging"
+  ],
+  "question": "Which step has the bug?",
+  "listing": [
+    "Set the run of free seats to 0.",
+    "Look at the seats from 1 to 10, one at a time.",
+    "If the seat is free, add 1 to the run.",
+    "If the seat is booked, leave the run as it is.",
+    "If the run equals the number of seats wanted, stop and offer those seats.",
+    "If seat 10 is reached without stopping, say no block is available."
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Step 3"
+    },
+    {
+      "id": "b",
+      "text": "Step 4"
+    },
+    {
+      "id": "c",
+      "text": "Step 5"
+    },
+    {
+      "id": "d",
+      "text": "Step 6"
+    }
+  ],
+  "answer": "b",
+  "optionHints": {
+    "a": "A free seat extends a block of free seats. Does this step do that?",
+    "c": "Think about when the app should stop and offer seats. Is this step too early or too late?",
+    "d": "This step runs only after every seat has been looked at. Could it be the cause of seats 2, 3 and 5 being offered?"
+  },
+  "explanation": "The counter tracks how many free seats in a row have been seen. A booked seat breaks the row, so the counter must go back to 0; leaving it alone lets seats on either side of a gap be counted together. Counters that measure 'in a row' must reset when the pattern breaks."
+}

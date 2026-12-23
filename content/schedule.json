@@ -1,0 +1,17 @@
+[
+  {
+    "easy": "split-the-restaurant-bill",
+    "medium": "the-elevator-problem",
+    "hard": "rocket-launch-countdown"
+  },
+  {
+    "easy": "traffic-light-timer",
+    "medium": "parking-lot-fees",
+    "hard": "password-strength-check"
+  },
+  {
+    "easy": "making-tea",
+    "medium": "atm-withdrawal",
+    "hard": "movie-seat-booking"
+  }
+]

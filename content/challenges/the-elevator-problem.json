@@ -1,0 +1,48 @@
+{
+  "id": "the-elevator-problem",
+  "title": "The Elevator Problem",
+  "difficulty": "medium",
+  "format": "arrange",
+  "scene": "building",
+  "scenario": "You are writing the brain of a lift in a 12-storey building. A passenger presses a floor button, and the lift must travel there one floor at a time, then open its doors. It must work whether the pressed floor is above or below where the lift is now.",
+  "concepts": [
+    "input",
+    "condition",
+    "loop"
+  ],
+  "steps": [
+    {
+      "id": "a",
+      "text": "Read which floor was pressed."
+    },
+    {
+      "id": "b",
+      "text": "Compare that floor with the floor the lift is on now."
+    },
+    {
+      "id": "c",
+      "text": "If the pressed floor is higher, set direction to UP; if lower, set it to DOWN."
+    },
+    {
+      "id": "d",
+      "text": "Move one floor in that direction."
+    },
+    {
+      "id": "e",
+      "text": "Check: is the lift on the pressed floor yet? If not, go back to the previous step."
+    },
+    {
+      "id": "f",
+      "text": "Stop and open the doors."
+    }
+  ],
+  "hints": {
+    "a": "Before anything can move, the lift has to know what it was asked to do.",
+    "b": "To choose a way to travel you need two numbers side by side.",
+    "c": "The result of the comparison decides which way to head.",
+    "d": "Only now does the lift physically do something.",
+    "e": "One floor of movement is rarely the whole trip. Something has to decide whether to repeat.",
+    "f": "What should happen once the lift has arrived?"
+  },
+  "explanation": "This is a loop with a condition. The lift reads its input, decides a direction once, then repeats a small move until the stopping condition is true. Checking after each move is what makes the lift stop on the right floor instead of running past it."
+}

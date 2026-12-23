@@ -1,0 +1,48 @@
+{
+  "id": "atm-withdrawal",
+  "title": "ATM Withdrawal",
+  "difficulty": "medium",
+  "format": "arrange",
+  "scene": "bank",
+  "scenario": "An ATM only hands out notes of ₹100, so any amount must be a multiple of 100. The machine asks for the amount only after the PIN is accepted. A request that is not a multiple of 100 is refused without looking at the account. The balance must be reduced before any cash comes out, so a power cut can never give free money.",
+  "concepts": [
+    "condition",
+    "validation",
+    "state"
+  ],
+  "steps": [
+    {
+      "id": "a",
+      "text": "Check the PIN; if it is wrong, stop."
+    },
+    {
+      "id": "b",
+      "text": "Read the amount the customer asks for."
+    },
+    {
+      "id": "c",
+      "text": "Check the amount is a multiple of 100; if not, refuse."
+    },
+    {
+      "id": "d",
+      "text": "Check the amount is not more than the balance; if it is, refuse."
+    },
+    {
+      "id": "e",
+      "text": "Subtract the amount from the balance."
+    },
+    {
+      "id": "f",
+      "text": "Dispense the cash."
+    }
+  ],
+  "hints": {
+    "a": "Who is allowed to use the machine at all?",
+    "b": "Only after the user is accepted does the machine ask for the next piece of information.",
+    "c": "The scenario mentions a check that does not need the account.",
+    "d": "Now the account itself needs to be consulted.",
+    "e": "The scenario says what must happen to the balance before cash appears.",
+    "f": "The customer is waiting for something physical."
+  },
+  "explanation": "Validation runs from the cheapest check to the most expensive, and each later step only runs when the earlier ones pass. Changing the stored state before handing out cash keeps the records safe if something fails halfway. Guard conditions that stop early are a core part of reliable programs."
+}

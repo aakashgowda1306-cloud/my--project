@@ -1,0 +1,39 @@
+{
+  "id": "split-the-restaurant-bill",
+  "title": "Split the Restaurant Bill",
+  "difficulty": "easy",
+  "format": "pick",
+  "variant": "rule",
+  "scene": "restaurant",
+  "scenario": "Four friends finish dinner. The bill is ₹1,200, and the restaurant adds a 10% service charge on top of the whole bill. They agree everyone pays the same amount, so each person should pay ₹330.",
+  "concepts": [
+    "arithmetic order",
+    "input"
+  ],
+  "question": "Which rule gives every friend's share?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Add 10% of the bill to the bill, then divide the total by 4."
+    },
+    {
+      "id": "b",
+      "text": "Divide the bill by 4, then add 10% of the whole bill to every share."
+    },
+    {
+      "id": "c",
+      "text": "Add 10% of the bill to the bill, then divide the total by 3."
+    },
+    {
+      "id": "d",
+      "text": "Divide the bill by 4, then subtract 10% from every share."
+    }
+  ],
+  "answer": "a",
+  "optionHints": {
+    "b": "Work out what 10% of the whole bill is, then think about how many people would each pay it.",
+    "c": "Count the people sitting at the table.",
+    "d": "A service charge is an extra cost. Does this rule make the amount bigger or smaller?"
+  },
+  "explanation": "Order matters when you combine steps. The service charge applies to the whole bill, so it must be added once before the total is shared out. Getting the order or the number of people wrong gives a different answer even though every step looks reasonable."
+}
