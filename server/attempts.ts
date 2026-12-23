@@ -169,3 +169,10 @@ export function rankOf(
     .get(...params, playerId) as { value: number; rank: number } | undefined;
   return row ? { rank: Number(row.rank), value: Number(row.value) } : null;
 }
+
+export function totalXp(db: DatabaseSync, playerId: number): number {
+  const r = db.prepare('SELECT COALESCE(SUM(xp), 0) AS t FROM attempts WHERE player_id = ?').get(playerId) as {
+    t: number;
+  };
+  return Number(r.t);
+}

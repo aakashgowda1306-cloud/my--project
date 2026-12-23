@@ -31,3 +31,42 @@ export type PublicChallenge = {
 );
 
 export type Answer = { order: string[] } | { choice: string };
+
+export type SlotStatus = 'solved' | 'practised' | 'tried' | 'new';
+
+export type MeSummary = {
+  nickname: string | null;
+  totalXp: number;
+  streak: number;
+  bestStreak: number;
+};
+
+export type TodayResponse = {
+  date: string;
+  secondsUntilRollover: number;
+  day: number;
+  rerun: boolean;
+  challenges: { slot: Slot; title: string; difficulty: Slot; scene: Scene; status: SlotStatus }[];
+  me: MeSummary | null;
+};
+
+export type DayResponse = {
+  date: string;
+  slot: Slot;
+  practice: boolean;
+  status: SlotStatus;
+  challenge: PublicChallenge;
+  solvedExplanation?: string;
+};
+
+export type CheckResponse = {
+  correct: boolean;
+  correctCount?: number;
+  hint?: string;
+  explanation?: string;
+  xpAwarded: number;
+  alreadySolved: boolean;
+  practice: boolean;
+  playerToken?: string;
+  streak?: number;
+};
