@@ -46,10 +46,12 @@ describe('players', () => {
   it('allows one rename per day, first nickname free', () => {
     const { player, token } = createPlayer(db, 'ip', NOW);
     expect(setNickname(db, player.id, 'first_one', '2026-12-21')).toBe('ok');
-    expect(setNickname(db, player.id, 'second_one', '2026-12-21')).toBe('too_soon');
-    expect(setNickname(db, player.id, 'second_one', '2026-12-22')).toBe('ok');
+    expect(findByToken(db, token)!.nicknameChangedOn).toBeNull();
+    expect(setNickname(db, player.id, 'second_one', '2026-12-21')).toBe('ok');
+    expect(setNickname(db, player.id, 'third_one', '2026-12-21')).toBe('too_soon');
+    expect(setNickname(db, player.id, 'third_one', '2026-12-22')).toBe('ok');
     const p = findByToken(db, token)!;
-    expect(p.nickname).toBe('second_one');
+    expect(p.nickname).toBe('third_one');
     expect(p.nicknameChangedOn).toBe('2026-12-22');
   });
 

@@ -79,11 +79,13 @@ export function setNickname(
     .get(playerId) as { nickname: string | null; nickname_changed_on: string | null } | undefined;
   if (!cur) return 'taken';
   if (cur.nickname !== null && cur.nickname_changed_on === today) return 'too_soon';
+  // The first nickname does not use up the daily rename.
+  const changedOn = cur.nickname === null ? null : today;
 
   try {
     db.prepare('UPDATE players SET nickname = ?, nickname_changed_on = ? WHERE id = ?').run(
       nick,
-      today,
+      changedOn,
       playerId,
     );
   } catch (e) {

@@ -50,6 +50,14 @@ describe('attempts', () => {
     expect(s['2026-12-20']).toEqual({ easy: 'new', medium: 'new', hard: 'new' });
   });
 
+  it('a practice solve after a normal wrong try is practised and off the board', () => {
+    const p = mk('prac_x');
+    recordWrong(db, p, D, 'easy', false);
+    expect(recordSolve(db, p, D, 'easy', true, 0, t(1))).toBe(true);
+    expect(statusFor(db, p, [D])[D].easy).toBe('practised');
+    expect(boardToday(db, D).map((r) => r.nickname)).not.toContain('prac_x');
+  });
+
   it('today board excludes nickname-less and practice, ties by earlier solve', () => {
     const a = mk('aaa'), b = mk('bbb'), c = mk('ccc'), anon = mk(null), prac = mk('ppp');
     recordSolve(db, a, D, 'easy', false, 20, t(5));
