@@ -1,0 +1,6 @@
+// AWS Amplify Gen 3 settings for the Pip the Robot website.
+// This is a plain HTML site (no build step). Deploy only the public/ folder:
+//   aws amplifygen3 deploy --prebuilt public
+{
+  "name": "pip-the-robot"
+}

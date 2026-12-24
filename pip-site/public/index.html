@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pip the Robot: tiny robot, big dreams</title>
+  <meta name="claude:search" content="A one-page fan website for Pip the Robot, a pixel-art animated series for YouTube Shorts and Instagram Reels. Visitors watch Episode 1 in a phone-shaped video player, browse an episode grid, read Pip's character facts and click the animated pixel robot to make him talk. Retro night-sky look with twinkling stars, chunky yellow buttons and monospace headings, like a cartoon channel landing page.">
+  <meta name="description" content="Pip is a tiny pixel robot with one big dream. Short animated adventures every week on YouTube Shorts and Instagram Reels.">
+  <meta name="theme-color" content="#100c2c">
+  <meta property="og:title" content="Pip the Robot">
+  <meta property="og:description" content="A tiny pixel robot with one big dream. Watch Episode 1: Pip Wants to Touch the Moon.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="media/og.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Pip the Robot, home">
+      <img src="favicon.svg" alt="" width="28" height="28"> PIP
+    </a>
+    <nav aria-label="Main">
+      <a href="#watch">Watch</a>
+      <a href="#episodes">Episodes</a>
+      <a href="#meet">Meet Pip</a>
+      <a class="btn btn-small" href="#follow">Follow</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">A pixel-art animated series</p>
+        <h1>Tiny robot.<br><span class="moon-text">Big dreams.</span></h1>
+        <p class="lede">Pip is a little robot who wants to do enormous things, like touching the moon.
+          New 30-second adventures on YouTube Shorts and Instagram Reels.</p>
+        <div class="cta">
+          <a class="btn" href="#watch">&#9654; Watch Episode 1</a>
+          <a class="btn btn-ghost" href="#follow">Follow Pip</a>
+        </div>
+      </div>
+      <div class="hero-pip">
+        <div class="bubble" id="bubble" role="status" aria-live="polite">Hi! I'm Pip!</div>
+        <button class="pip-button" id="pip" aria-label="Pip the robot. Click to make him talk.">
+          <canvas id="pip-canvas" width="23" height="26"></canvas>
+        </button>
+        <div class="hill" aria-hidden="true"></div>
+        <p class="hint">psst, click Pip</p>
+      </div>
+    </section>
+
+    <section id="watch" class="watch">
+      <div class="phone">
+        <video controls playsinline preload="metadata" poster="media/ep1-poster.jpg">
+          <source src="media/ep1-touch-the-moon.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="media/ep1-touch-the-moon.mp4">Download it here.</a>
+        </video>
+      </div>
+      <div class="watch-text">
+        <p class="eyebrow">Episode 1 &middot; 0:32</p>
+        <h2>Pip Wants to Touch the Moon</h2>
+        <p>Pip builds a rocket out of cardboard and a <em>lot</em> of tape. It doesn't quite make it to space,
+          but on the way back down, Pip finds the moon waiting somewhere unexpected.</p>
+        <details>
+          <summary>Read the transcript</summary>
+          <ol class="transcript">
+            <li><b>Narrator:</b> This is Pip. Pip is a tiny robot with one big dream.</li>
+            <li><b>Pip:</b> One day, I'm going to touch the moon!</li>
+            <li><b>Narrator:</b> So Pip built a rocket. Out of cardboard. And a lot of tape.</li>
+            <li><b>Pip:</b> Three! Two! One! Woohoo!</li>
+            <li><b>Narrator:</b> Higher, and higher, and higher...</li>
+            <li><b>Pip:</b> Uh oh.</li>
+            <li><b>Narrator:</b> The rocket never made it to space. But when Pip landed, the moon was waiting. Right there, in a puddle.</li>
+            <li><b>Pip:</b> I touched the moon!</li>
+            <li><b>Narrator:</b> Sometimes, your dream finds you. Follow for more Pip!</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <section id="episodes" class="episodes">
+      <h2>Episodes</h2>
+      <div class="grid">
+        <a class="card" href="#watch">
+          <img src="media/ep1-poster.jpg" alt="Pip touching the moon's reflection in a puddle" loading="lazy" width="540" height="960">
+          <div class="card-body">
+            <span class="tag">EP 1</span>
+            <h3>Pip Wants to Touch the Moon</h3>
+          </div>
+        </a>
+        <div class="card soon" aria-label="Episode 2, coming soon">
+          <div class="soon-art" aria-hidden="true">?</div>
+          <div class="card-body">
+            <span class="tag tag-dim">EP 2</span>
+            <h3>Coming soon</h3>
+          </div>
+        </div>
+        <div class="card soon" aria-label="Episode 3, coming soon">
+          <div class="soon-art" aria-hidden="true">?</div>
+          <div class="card-body">
+            <span class="tag tag-dim">EP 3</span>
+            <h3>Coming soon</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="meet" class="meet">
+      <h2>Meet Pip</h2>
+      <dl class="stats">
+        <div><dt>Height</dt><dd>26 pixels (very tall, for a pixel)</dd></div>
+        <div><dt>Powered by</dt><dd>Optimism and two AA batteries</dd></div>
+        <div><dt>Favourite thing</dt><dd>The moon</dd></div>
+        <div><dt>Least favourite thing</dt><dd>Running out of tape</dd></div>
+        <div><dt>Special skill</dt><dd>Never, ever giving up</dd></div>
+        <div><dt>Antenna light</dt><dd>Blinks when Pip has an idea (always)</dd></div>
+      </dl>
+    </section>
+
+    <section id="follow" class="follow">
+      <h2>Follow Pip's adventures</h2>
+      <p>A new episode every week. Subscribe so you don't miss the next one.</p>
+      <div class="cta">
+        <!-- Replace these links with your real channel URLs -->
+        <a class="btn btn-yt" href="https://www.youtube.com/" rel="noopener">&#9654; YouTube</a>
+        <a class="btn btn-ig" href="https://www.instagram.com/" rel="noopener">&#9679; Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with free, open-source tools: Kokoro voices, Python, Pillow and FFmpeg. No GPU needed.</p>
+    <p>&copy; <span id="year">2026</span> Pip the Robot</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
