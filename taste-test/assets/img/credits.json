@@ -1,0 +1,35 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-m99398570-1200.webp",
+   "files": [
+    "photo-m99398570-300.webp",
+    "photo-m99398570-600.webp",
+    "photo-m99398570-1200.webp"
+   ],
+   "id": "m99398570",
+   "alt": "Hand at the portafilter as espresso pours into a white cup",
+   "by": "Chevanon Photography",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_Hand_Holding_Coffee_Machine_-_Credit_to_http_homedust.com_(42368420594).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m58799075-1800.webp",
+   "files": [
+    "photo-m58799075-1200.webp",
+    "photo-m58799075-1800.webp",
+    "photo-m58799075-780x975.webp"
+   ],
+   "id": "m58799075",
+   "alt": "Kettle pouring into a paper filter above a glass carafe",
+   "by": "Karl Fredrickson",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Brewing_coffee_in_a_jug_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

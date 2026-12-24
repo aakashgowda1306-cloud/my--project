@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brew Lab · Specialty coffee on Church Street, Bangalore</title>
+  <meta name="description" content="Specialty coffee and almond croissants at 12 Church Street, Bangalore. Open every day, 8am to 10pm. Reserve a table.">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/opening.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/body.css">
+  <link rel="stylesheet" href="css/button.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+
+<header>
+<section class="ts-threshold" id="top">
+  <h1 class="title">Slow coffee on Church Street</h1>
+  <div class="work">
+    <picture data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-m58799075-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-m58799075-1800.webp" srcset="assets/img/photo-m58799075-1200.webp 1200w, assets/img/photo-m58799075-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 60vw" width="1800" height="1200" alt="Kettle pouring into a paper filter above a glass carafe" fetchpriority="high" decoding="async" data-source="library-057" data-subject="bar"></picture>
+  </div>
+  <nav class="menu" data-ts-menu aria-label="Main">
+    <a href="#top" rel="home">Brew Lab</a>
+    <a href="#menu">Menu</a>
+    <a href="#hours">Hours</a>
+    <a href="#find-us">Find us</a>
+    <a href="#visit" data-ts-keep>Reserve</a>
+  </nav>
+  <p class="context">Pour-over, cold brew and almond croissants at 12&nbsp;Church&nbsp;Street, Bangalore. Open every day, 8am to 10pm.</p>
+  <div class="action"><a class="ts-button" href="#visit">Reserve a table</a></div>
+</section>
+</header>
+
+<main class="ts-flow">
+
+  <section class="piece-2" id="hours" aria-labelledby="hours-title">
+    <h2 class="heading" id="hours-title">Open every day</h2>
+    <div class="work address-set">
+      <p><span>8am to 10pm</span> <span>Monday to Sunday</span></p>
+    </div>
+  </section>
+
+  <section class="piece-3" aria-label="At the bar">
+    <p class="context" data-assumed>Each cup is brewed when you order it. Sit with a pour-over, or take a cold brew with you.</p>
+    <div class="work">
+      <img src="assets/img/photo-m99398570-1200.webp" srcset="assets/img/photo-m99398570-300.webp 300w, assets/img/photo-m99398570-600.webp 600w, assets/img/photo-m99398570-1200.webp 1200w" sizes="auto, (max-width: 760px) 100vw, 75vw" width="1200" height="801" alt="Hand at the portafilter as espresso pours into a white cup" loading="lazy" decoding="async" data-source="library-057" data-subject="bar">
+    </div>
+  </section>
+
+  <section class="piece-4" id="menu" aria-labelledby="menu-title">
+    <div class="work feature">
+      <h2 id="menu-title" class="feature-name">Pour-over</h2>
+      <p class="feature-price">₹260</p>
+    </div>
+    <p class="context">A few things from the menu. Ask at the bar for the rest.</p>
+    <div class="records">
+      <ul class="price-list">
+        <li><span>Cold brew</span> <span>₹220</span></li>
+        <li><span>Pour-over</span> <span>₹260</span></li>
+        <li><span>Almond croissant</span> <span>₹180</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="piece-5" aria-labelledby="walk-in">
+    <h2 class="heading" id="walk-in">Walk in, or book ahead</h2>
+    <p class="context" data-assumed>Walk-ins are welcome whenever we're open. Reserve if you want to be sure of a table, especially at weekends.</p>
+  </section>
+
+
+  <section class="piece-6" aria-labelledby="brew-title">
+    <div class="records">
+      <h2 id="brew-title" class="records-title">Pour-over or cold brew?</h2>
+      <dl class="compare">
+        <div><dt>Pour-over</dt><dd>Hot water poured slowly through a paper filter, one cup at a time. Light and clear.</dd></div>
+        <div><dt>Cold brew</dt><dd>Ground coffee steeped in cold water for many hours, then strained. Smooth and served cold.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="piece-7" id="find-us" aria-labelledby="find-title">
+    <h2 class="heading" id="find-title">Find us</h2>
+    <div class="work address-block">
+      <p>12 Church Street,<br>Bangalore</p>
+    </div>
+    <p class="context"><a href="https://www.google.com/maps/search/?api=1&amp;query=12+Church+Street+Bangalore">Open the address in Google Maps</a></p>
+  </section>
+
+  <section class="piece-8" id="visit" aria-labelledby="visit-title">
+    <h2 class="heading" id="visit-title" tabindex="-1">Reserve a table</h2>
+    <p class="context">Choose a day, a time and how many of you are coming. We're open 8am to 10pm.</p>
+    <div class="action">
+      <form class="booking" id="booking" novalidate>
+        <label>Day <input type="date" name="day" required></label>
+        <label>Time <input type="time" name="time" min="08:00" max="21:30" step="1800" required></label>
+        <label>People <select name="people" required>
+          <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        </select></label>
+        <label class="wide">Name <input type="text" name="name" autocomplete="name" required></label>
+        <label class="wide">Phone <input type="tel" name="phone" autocomplete="tel" required></label>
+        <button class="ts-button" type="submit">Reserve a table</button>
+        <p class="note" id="booking-note" role="status">Sample form: it doesn't send a booking yet.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Brew Lab · 12 Church Street, Bangalore · Open every day, 8am – 10pm</p>
+  <p class="credits">Photos are stand-ins until Brew Lab's own are ready: Karl Fredrickson and Chevanon Photography, CC0, via Wikimedia Commons. Type: Public Sans (SIL Open Font License).</p>
+</footer>
+
+</body>
+</html>

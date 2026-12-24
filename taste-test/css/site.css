@@ -1,0 +1,122 @@
+/* Brew Lab: colours taken from the coffee itself (crema, roast, filter paper). */
+:root {
+  --paper: #f3eddf;
+  --ink: #1f1915;
+  --soft: #5b4d43;
+  --mark: #ed4d22;
+  --line: #d9cfbd;
+  --mark-text: #a8350e;
+  --button-color: var(--mark);
+  --button-text: var(--ink);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: clamp(1rem, .95rem + .25vw, 1.2rem);
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--ink); outline-offset: 3px;
+}
+h2, .heading { font-weight: 380; letter-spacing: -0.025em; }
+
+/* Opening */
+.ts-threshold .menu a { text-decoration: none; }
+.ts-threshold .menu a:hover { text-decoration: underline; }
+.ts-threshold .work img { border-radius: 2px; }
+.ts-threshold .context { color: var(--soft); }
+
+/* Arrival: the address set large, in two lines */
+.address-set p {
+  margin: 0;
+  font-size: clamp(1.9rem, 7.5vw, 8.5rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: .98;
+}
+.address-set span { display: block; }
+.address-set span + span { color: var(--soft); }
+
+/* At the bar */
+.piece-3 .work img { inline-size: 100%; border-radius: 2px; }
+.piece-3 .context { font-size: clamp(1.15rem, 1.6vw, 1.6rem); align-self: end; }
+
+/* Menu */
+.feature { display: grid; gap: .25rem; }
+.feature-name { margin: 0; font-size: clamp(2.5rem, 6vw, 6rem); line-height: 1; font-weight: 340; letter-spacing: -0.04em; }
+.feature-price { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2.4rem); color: var(--mark-text); font-weight: 500; }
+.price-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.price-list li {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+  padding: 1rem 0; border-bottom: 1px solid var(--line);
+  font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+}
+.price-list li span:last-child { font-variant-numeric: tabular-nums; }
+
+/* Walk in */
+.piece-5 .heading { margin: 0; }
+.piece-5 .context { font-size: clamp(1.1rem, 1.4vw, 1.4rem); }
+
+/* Hours */
+.records-title { margin: 0 0 1rem; font-size: clamp(1.4rem, 2.2vw, 2.2rem); }
+.hours { margin: 0; border-top: 1px solid var(--line); }
+.hours div { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.hours dt, .hours dd { margin: 0; }
+.hours dd { font-variant-numeric: tabular-nums; }
+
+/* Find us */
+.piece-7 .heading { margin: 0; }
+.address-block p { margin: 0; font-size: clamp(1.6rem, 3.4vw, 3.4rem); line-height: 1.15; font-weight: 320; letter-spacing: -0.03em; }
+
+/* Visit */
+.piece-8 { padding-block-end: clamp(3rem, 7vw, 7rem); }
+.piece-8 .heading { margin: 0; font-size: clamp(2.4rem, 6vw, 6.5rem); }
+.booking {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.25rem;
+  align-items: end;
+}
+.booking label { display: grid; gap: .35rem; font-size: .95rem; color: var(--soft); }
+.booking label.wide { grid-column: span 3; }
+@media (min-width: 761px) { .booking label.wide { grid-column: span 1; } .booking label.wide:first-of-type { grid-column: span 2; } }
+.booking input, .booking select {
+  font: inherit; color: var(--ink); background: #fffaf0;
+  border: 1px solid #b9ac98; border-radius: 2px;
+  min-block-size: 2.9rem; padding: .55rem .7rem; inline-size: 100%;
+}
+.booking .ts-button { grid-column: 1 / -1; justify-self: start; }
+.booking .note { grid-column: 1 / -1; margin: 0; font-size: .9rem; color: var(--soft); }
+@media (max-width: 520px) {
+  .booking { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .booking label.wide { grid-column: 1 / -1; }
+  .booking label:nth-of-type(3) { grid-column: 1 / -1; }
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem clamp(1.25rem, 4vw, 6rem) 3rem;
+  font-size: .9rem; color: var(--soft);
+}
+.site-footer p { margin: 0 0 .4rem; max-inline-size: 75ch; }
+
+/* Larger default text and narrow phones: wrap rows and stack the form */
+.hours div { flex-wrap: wrap; }
+@media (max-width: 26em) {
+  .booking { grid-template-columns: minmax(0, 1fr); }
+  .booking label, .booking label.wide, .booking label:nth-of-type(3) { grid-column: 1 / -1; }
+}
+.booking input, .booking select { min-inline-size: 0; }
+
+/* Pour-over or cold brew */
+.compare { margin: 0; border-top: 1px solid var(--line); }
+.compare div { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: .5rem 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.compare dt { font-weight: 500; }
+.compare dd { margin: 0; color: var(--soft); max-inline-size: 45ch; }
+@media (max-width: 30em) { .compare div { grid-template-columns: minmax(0, 1fr); } }
