@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pip the Robot: tiny robot, big dreams</title>
-  <meta name="claude:search" content="A one-page fan website for Pip the Robot, a pixel-art animated series for YouTube Shorts and Instagram Reels. Visitors watch Episode 1 in a phone-shaped video player, browse an episode grid, read Pip's character facts and click the animated pixel robot to make him talk. Retro night-sky look with twinkling stars, chunky yellow buttons and monospace headings, like a cartoon channel landing page.">
+  <meta name="claude:search" content="A one-page fan website for Pip the Robot, a pixel-art animated series for YouTube Shorts and Instagram Reels. Visitors watch Episode 2 (a Christmas story) and Episode 1 in phone-shaped video players, browse an episode grid, read Pip's character facts and click the animated pixel robot to make him talk. Retro night-sky look with twinkling stars, chunky yellow buttons and monospace headings, like a cartoon channel landing page.">
   <meta name="description" content="Pip is a tiny pixel robot with one big dream. Short animated adventures every week on YouTube Shorts and Instagram Reels.">
   <meta name="theme-color" content="#100c2c">
   <meta property="og:title" content="Pip the Robot">
-  <meta property="og:description" content="A tiny pixel robot with one big dream. Watch Episode 1: Pip Wants to Touch the Moon.">
+  <meta property="og:description" content="A tiny pixel robot with one big dream. New episode: The Last Christmas Light.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="media/og.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -35,9 +35,9 @@
         <p class="eyebrow">A pixel-art animated series</p>
         <h1>Tiny robot.<br><span class="moon-text">Big dreams.</span></h1>
         <p class="lede">Pip is a little robot who wants to do enormous things, like touching the moon.
-          New 30-second adventures on YouTube Shorts and Instagram Reels.</p>
+          New short adventures on YouTube Shorts and Instagram Reels.</p>
         <div class="cta">
-          <a class="btn" href="#watch">&#9654; Watch Episode 1</a>
+          <a class="btn" href="#watch">&#9654; Watch the new episode</a>
           <a class="btn btn-ghost" href="#follow">Follow Pip</a>
         </div>
       </div>
@@ -52,6 +52,36 @@
     </section>
 
     <section id="watch" class="watch">
+      <div class="phone">
+        <video controls playsinline preload="metadata" poster="media/ep2-poster.jpg">
+          <source src="media/ep2-last-christmas-light.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="media/ep2-last-christmas-light.mp4">Download it here.</a>
+        </video>
+      </div>
+      <div class="watch-text">
+        <p class="eyebrow">New &middot; Episode 2 &middot; 1:00</p>
+        <h2>The Last Christmas Light</h2>
+        <p>On Christmas Eve the town's great star goes dark, and Santa won't be able to find it. Pip has an idea,
+          but there's a catch: the only light he can give is his own.</p>
+        <details>
+          <summary>Read the transcript</summary>
+          <ol class="transcript">
+            <li><b>Narrator:</b> On Christmas Eve, the town's great star went dark. No light was left... except one tiny spark.</li>
+            <li><b>Narrator:</b> The children cried: without our star so bright, how will Santa ever find our town tonight?</li>
+            <li><b>Pip:</b> Don't worry. I have an idea!</li>
+            <li><b>Narrator:</b> So up the tree Pip climbed, through the wind and the snow, and he gave the star the only thing he had... his glow.</li>
+            <li><b>Narrator:</b> But there was a catch. Without his light, Pip couldn't blink, or think, or even stay awake. He powered down in the snow, for the whole town's sake.</li>
+            <li><b>Pip:</b> Goodnight... town.</li>
+            <li><b>Narrator:</b> At midnight, the children looked up at their star, shining wide, and every one of them wished for the robot outside.</li>
+            <li><b>Narrator:</b> The star heard their wish, and it sent back his light, brighter than ever, golden and white.</li>
+            <li><b>Pip:</b> Merry Christmas, everyone!</li>
+            <li><b>Narrator:</b> Some lights grow bigger when you give them away. Follow for more Pip, and have a merry Christmas day!</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <section id="watch-ep1" class="watch watch-alt">
       <div class="phone">
         <video controls playsinline preload="metadata" poster="media/ep1-poster.jpg">
           <source src="media/ep1-touch-the-moon.mp4" type="video/mp4">
@@ -84,19 +114,19 @@
       <h2>Episodes</h2>
       <div class="grid">
         <a class="card" href="#watch">
+          <img src="media/ep2-poster.jpg" alt="Pip and the children celebrating under the glowing Christmas tree" loading="lazy" width="540" height="960">
+          <div class="card-body">
+            <span class="tag">EP 2 &middot; NEW</span>
+            <h3>The Last Christmas Light</h3>
+          </div>
+        </a>
+        <a class="card" href="#watch-ep1">
           <img src="media/ep1-poster.jpg" alt="Pip touching the moon's reflection in a puddle" loading="lazy" width="540" height="960">
           <div class="card-body">
             <span class="tag">EP 1</span>
             <h3>Pip Wants to Touch the Moon</h3>
           </div>
         </a>
-        <div class="card soon" aria-label="Episode 2, coming soon">
-          <div class="soon-art" aria-hidden="true">?</div>
-          <div class="card-body">
-            <span class="tag tag-dim">EP 2</span>
-            <h3>Coming soon</h3>
-          </div>
-        </div>
         <div class="card soon" aria-label="Episode 3, coming soon">
           <div class="soon-art" aria-hidden="true">?</div>
           <div class="card-body">

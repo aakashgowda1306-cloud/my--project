@@ -166,3 +166,8 @@
   }
   requestAnimationFrame(frame);
 })();
+
+// Only one episode plays at a time.
+document.querySelectorAll("video").forEach((v, _, all) => {
+  v.addEventListener("play", () => all.forEach((o) => { if (o !== v) o.pause(); }));
+});

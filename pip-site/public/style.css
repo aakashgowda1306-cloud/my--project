@@ -115,6 +115,8 @@ section { padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 5vw, 4rem); max-width: 112
 
 /* watch */
 .watch { display: grid; grid-template-columns: auto 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.watch-alt { grid-template-columns: 1fr auto; }
+.watch-alt .phone { order: 2; }
 .phone {
   width: min(320px, 80vw);
   aspect-ratio: 9 / 16;
@@ -169,7 +171,8 @@ dd { margin: 0.2rem 0 0; font-weight: 600; }
   .lede { margin: 0 auto; }
   .hero-pip { min-height: 330px; }
   #pip-canvas { width: 184px; height: 208px; }
-  .watch { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .watch, .watch-alt { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .watch-alt .phone { order: 0; }
   .transcript { text-align: left; }
   .nav nav a:not(.btn):not(:first-child) { display: none; }
 }
