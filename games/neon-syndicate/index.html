@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neon Syndicate (Prototype v2)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#05040a">
+<title>Neon Syndicate (Prototype v3)</title>
+<meta name="claude:search" content="Neon Syndicate is a 3D open-world action game set in a rainy neon city at night. Players steal cars, take jobs from a contact, buy guns, escape police chases and wipe out three street gangs. Plays with keyboard and mouse or on-screen touch controls on phones. A browser prototype of an open-world crime action game.">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #05040a; font-family: "Segoe UI", system-ui, sans-serif; color: #fff; user-select: none; }
@@ -60,6 +64,64 @@
   #won .big { font-size: 60px; color: #05ffa1; text-shadow: 0 0 20px #05ffa1; }
   .sub { font-size: 18px; color: #ccd; margin-top: 14px; }
   .proto { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 11px; color: #667; letter-spacing: 2px; pointer-events: none; }
+
+  /* ---------- phone / touch ---------- */
+  html, body { touch-action: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+  .screen { z-index: 10; overflow: auto; padding: 12px; justify-content: safe center; }
+  body:not(.touch) .touch-only { display: none !important; }
+  body.touch .desk-only { display: none !important; }
+  .touchGuide { grid-template-columns: auto auto !important; }
+  .qrow { margin-top: 16px; display: flex; gap: 12px; }
+  .qbtn { font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: #0a0a14cc; border: 1px solid #b967ff; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+  .qbtn:hover { background: #2a1a44; }
+  #touchUI { position: fixed; inset: 0; z-index: 5; display: none; }
+  body.touch.playing #touchUI { display: block; }
+  #touchZone { position: absolute; inset: 0; }
+  #joyBase, #joyKnob { position: absolute; border-radius: 50%; pointer-events: none; }
+  #joyBase { width: 130px; height: 130px; margin: -65px 0 0 -65px; border: 2px solid #ffffff55; background: #ffffff12; }
+  #joyKnob { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: #00f0ff55; border: 2px solid #00f0ff; box-shadow: 0 0 12px #00f0ff88; }
+  #touchUI.idle #joyBase, #touchUI.idle #joyKnob { opacity: 0.35; }
+  .tbtn { position: absolute; width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column;
+    font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #fff; text-align: center; line-height: 1.1;
+    background: #0a0a14aa; border: 2px solid #00f0ffaa; box-shadow: 0 0 10px #00f0ff44; }
+  .tbtn small { font-size: 15px; color: #00f0ff; }
+  .tbtn.down { background: #00f0ff55; transform: scale(0.92); }
+  .tbtn.ready { border-color: #ffe066; color: #ffe066; box-shadow: 0 0 16px #ffe066aa; }
+  #btnFire { width: 104px; height: 104px; right: 22px; bottom: 26px; font-size: 17px; border-color: #ff2a6d; box-shadow: 0 0 18px #ff2a6d77; }
+  #btnFire.down { background: #ff2a6d66; }
+  #btnJump { right: 140px; bottom: 18px; }
+  #btnReload { right: 136px; bottom: 96px; width: 56px; height: 56px; font-size: 10px; }
+  #btnWeapon { right: 42px; bottom: 148px; width: 70px; height: 70px; font-size: 11px; border-color: #b967ff; box-shadow: 0 0 12px #b967ff66; }
+  #btnCar { right: 216px; bottom: 50px; }
+  #btnBuy, #btnArmor { width: 74px; height: 46px; border-radius: 10px; bottom: 132px; border-color: #ffe066; color: #ffe066; }
+  #btnBuy { right: 202px; } #btnArmor { right: 120px; bottom: 166px; }
+  #btnPause { left: 8px; top: 8px; width: 40px; height: 40px; border-radius: 10px; font-size: 14px; }
+  #rotate { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: #05040a; color: #9fe9ff; font-size: 20px; text-align: center; padding: 20px; }
+  #rotate b { font-size: 54px; color: #ff2a6d; text-shadow: 0 0 16px #ff2a6d; }
+  @media (orientation: portrait) { body.touch #rotate { display: flex; } }
+  body.touch .proto, body.touch #bottomRight { display: none; }
+  body.touch #topLeft { left: 58px; top: 8px; }
+  body.touch #money { font-size: 22px; }
+  body.touch #mission { font-size: 13px; max-width: 270px; margin-top: 2px; }
+  body.touch #objective { font-size: 11px; max-width: 270px; }
+  body.touch #topRight { top: 8px; right: 10px; gap: 6px; }
+  body.touch #stars { font-size: 17px; letter-spacing: 1px; }
+  body.touch #minimap { width: 100px; height: 100px; }
+  body.touch #bottomLeft { left: 50%; transform: translateX(-50%); top: 10px; bottom: auto; width: 190px; }
+  body.touch .barLabel { display: none; }
+  body.touch .bar { height: 8px; margin-bottom: 4px; }
+  body.touch #prompt { bottom: auto; top: 28%; font-size: 14px; }
+  body.touch #subs { bottom: 12px; font-size: 13px; max-width: 44vw; padding: 6px 12px; }
+  body.touch #message { font-size: 24px; top: 17%; }
+  body.touch .title { font-size: 34px; letter-spacing: 4px; }
+  body.touch .big { font-size: 56px; }
+  body.touch #won .big { font-size: 32px; }
+  body.touch .tag { font-size: 14px; margin: 6px 0 12px; }
+  body.touch .controls { font-size: 12px; padding: 8px 14px; gap: 3px 18px; }
+  body.touch .qrow { margin-top: 10px; } body.touch .qbtn { padding: 7px 12px; font-size: 13px; }
+  body.touch .cta { margin-top: 10px; font-size: 18px; }
+  @media (max-height: 420px) { body.touch #menu .tag:last-of-type { display: none; } }
 </style>
 <!-- Three.js is loaded from a CDN, so this one file runs by double-clicking it (internet needed). -->
 <script type="importmap">
@@ -88,24 +150,48 @@
   <div id="damage"></div>
 </div>
 
+<div id="touchUI" class="idle">
+  <div id="touchZone"></div>
+  <div id="joyBase"></div><div id="joyKnob"></div>
+  <div class="tbtn" id="btnPause">II</div>
+  <div class="tbtn" id="btnFire">FIRE</div>
+  <div class="tbtn" id="btnJump">JUMP</div>
+  <div class="tbtn" id="btnReload">RELOAD</div>
+  <div class="tbtn" id="btnWeapon">PISTOL</div>
+  <div class="tbtn" id="btnCar">CAR</div>
+  <div class="tbtn hidden" id="btnBuy">BUY GUN</div>
+  <div class="tbtn hidden" id="btnArmor">ARMOR</div>
+</div>
+<div id="rotate"><b>&#x21bb;</b>Turn your phone sideways to play</div>
+
 <div id="menu" class="screen">
   <h1 class="title">NEON SYNDICATE</h1>
   <div class="tag">Vantage City is run by three gangs. Take it from them.</div>
-  <div class="controls">
+  <div class="controls desk-only">
     <b>W A S D</b><span>Move / drive</span>        <b>F</b><span>Steal / exit car</span>
     <b>Mouse</b><span>Look &amp; aim</span>        <b>1 2 3 / wheel</b><span>Switch weapon</span>
     <b>Left click</b><span>Shoot (in cars too)</span> <b>E</b><span>Buy at gun shop</span>
     <b>R</b><span>Reload</span>                    <b>Q</b><span>Buy armor at shop</span>
     <b>Shift</b><span>Sprint</span>                <b>M</b><span>Mute sound</span>
     <b>Space</b><span>Jump / handbrake</span>      <b>Esc</b><span>Pause</span>
+    <b>G</b><span>Graphics quality</span>          <span></span><span></span>
+  </div>
+  <div class="controls touch-only touchGuide">
+    <b>Left thumb</b><span>Move / drive (push all the way to sprint)</span>
+    <b>Right thumb</b><span>Look &amp; aim</span>
+    <b>FIRE</b><span>Shoot (slide your thumb on it to aim)</span>
+    <b>CAR</b><span>Steal / exit a car</span>
+    <b>Gun button</b><span>Switch weapon</span>
+    <b>II</b><span>Pause, graphics &amp; sound</span>
   </div>
   <div class="tag" style="margin-top:18px">Meet <b style="color:#ffe066">VEX</b> at the yellow beam for jobs. Buy guns at the cyan beam.</div>
   <div class="cta">CLICK TO PLAY</div>
+  <div class="qrow"><button class="qbtn gfxBtn">Graphics: HIGH</button><button class="qbtn sndBtn">Sound: ON</button></div>
 </div>
-<div id="paused" class="screen hidden"><h1 class="title">PAUSED</h1><div class="cta">CLICK TO RESUME</div></div>
+<div id="paused" class="screen hidden"><h1 class="title">PAUSED</h1><div class="cta">CLICK TO RESUME</div><div class="qrow"><button class="qbtn gfxBtn">Graphics: HIGH</button><button class="qbtn sndBtn">Sound: ON</button></div></div>
 <div id="wasted" class="screen hidden"><h1 class="big">WASTED</h1><div class="sub" id="wastedSub"></div><div class="cta">CLICK TO RESPAWN</div></div>
 <div id="won" class="screen hidden"><h1 class="big">VANTAGE CITY IS YOURS</h1><div class="sub" id="wonSub"></div><div class="cta">CLICK TO KEEP PLAYING</div></div>
-<div class="proto">NEON SYNDICATE · BROWSER PROTOTYPE v2</div>
+<div class="proto">NEON SYNDICATE · BROWSER PROTOTYPE v3</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -117,11 +203,13 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 // =====================================================================
 // CONFIG
 // =====================================================================
+// phones and tablets (a coarse pointer) get touch controls and lighter defaults
+const COARSE = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 const CFG = {
   blocks: 7, block: 40, road: 14,
   walk: 7, sprint: 12, jump: 9, gravity: 25, playerRadius: 0.6, maxHealth: 100,
   carMax: 34, carReverse: 11, carAccel: 22, carRadius: 2.1, policeMax: 29,
-  civilians: 28, copsPerStar: 2,
+  civilians: COARSE ? 20 : 28, copsPerStar: 2,
 };
 const WEAPONS = [
   { name: 'PISTOL',  mag: 12, rate: 0.26,  dmg: 38, spread: 0.006, pellets: 1, reload: 1.0, auto: false, range: 140, price: 0,   snd: 'pistol',  color: 0xffe066 },
@@ -240,7 +328,7 @@ const Sound = (() => {
 // RENDERER / SCENE
 // =====================================================================
 const canvas = document.getElementById('game');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !COARSE, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -260,7 +348,8 @@ const headLight = new THREE.SpotLight(0xdde8ff, 0, 60, 0.5, 0.5, 1.2); scene.add
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2), 0.85, 0.45, 0.18));
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2), 0.85, 0.45, 0.18);
+composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 
 window.addEventListener('resize', () => {
@@ -552,7 +641,7 @@ function removeCar(car) {
 const G = {
   state: 'menu', money: 0, health: CFG.maxHealth, armor: 0, stars: 0, lastSeen: 0, lastDamage: -99, time: 0,
   weapon: 0, owned: [true, false, false], mags: WEAPONS.map(w => w.mag), reloading: 0, fireCd: 0,
-  kills: 0, inCar: null, wonShown: false, lastMouse: -99,
+  kills: 0, inCar: null, wonShown: false, lastMouse: -99, sprinting: false,
 };
 const player = { pos: SPAWN.clone(), vy: 0, onGround: true, facing: 0, walkT: 0, model: makeHumanoid(0x2b4f63, 0x00f0ff, true) };
 scene.add(player.model.group);
@@ -735,7 +824,9 @@ function setState(s) {
   G.state = s;
   for (const k in screens) screens[k].classList.toggle('hidden', k !== s);
   ui.hud.classList.toggle('hidden', s === 'menu');
+  document.body.classList.toggle('playing', s === 'playing');
   mouseDown = false;
+  resetTouch();
 }
 for (const k in screens) screens[k].addEventListener('click', () => {
   Sound.init();
@@ -743,7 +834,7 @@ for (const k in screens) screens[k].addEventListener('click', () => {
   else if (k === 'dead') { respawn(); setState('playing'); }
   else setState('playing');
   clicked = false; clickBuffer = 0;
-  lockPointer();
+  if (touch.on) goFullscreen(); else lockPointer();
 });
 
 let msgTimer = 0;
@@ -949,7 +1040,7 @@ function shootAtPlayer(from, color, dmg) {
   const d = dist2D(from, target);
   let chance = 0.6 * (1 - d / 55);
   if (G.inCar) chance *= Math.abs(G.inCar.speed) > 10 ? 0.4 : 0.8;
-  else if (keys.ShiftLeft || keys.ShiftRight) chance *= 0.7;
+  else if (G.sprinting) chance *= 0.7;
   const hit = Math.random() < chance;
   _v2.copy(target).setY(G.inCar ? 1 : 1.4);
   if (!hit) _v2.add(_v1.set(rand(-2, 2), rand(-0.5, 1.5), rand(-2, 2)));
@@ -1124,11 +1215,12 @@ function updatePlayer(dt) {
   if (G.inCar) { updateDriving(dt); return; }
 
   const fwd = _v1.set(Math.sin(yaw), 0, Math.cos(yaw)), right = _v2.set(-Math.cos(yaw), 0, Math.sin(yaw));
-  const mx = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0), mz = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+  const ax = axes(), mx = ax.x, mz = ax.z;
   const move = _v3.set(0, 0, 0).addScaledVector(right, mx).addScaledVector(fwd, mz);
-  const moving = move.lengthSq() > 0;
-  if (moving) move.normalize();
-  const sprinting = (keys.ShiftLeft || keys.ShiftRight) && mz > 0;
+  const amount = Math.min(1, move.length()), moving = amount > 0.05;           // the stick is analog: small push = walk slowly
+  if (moving) move.normalize().multiplyScalar(amount);
+  const touchSprint = touch.joy.id !== null && Math.hypot(touch.joy.x, touch.joy.y) > 0.92;
+  const sprinting = G.sprinting = (keys.ShiftLeft || keys.ShiftRight || touchSprint) && mz > 0.3;
   player.pos.addScaledVector(move, (sprinting ? CFG.sprint : CFG.walk) * dt);
   if (player.onGround && keys.Space) { player.vy = CFG.jump; player.onGround = false; }
   player.vy -= CFG.gravity * dt; player.pos.y += player.vy * dt;
@@ -1143,7 +1235,7 @@ function updatePlayer(dt) {
 
   // context prompts: car, gun shop, mission contact
   let prompt = '';
-  if (nearestCar(3.8)) prompt = 'Press F to steal car';
+  if (nearestCar(3.8)) prompt = touch.on ? 'Tap CAR to steal it' : 'Press F to steal car';
   if (dist2D(player.pos, SHOP) < 3.5) prompt = shopCounter();
   if (!M.cur && M.idx < MISSIONS.length && dist2D(player.pos, VEX) < 3) {
     if (G.stars > 0) prompt = 'Lose the cops before meeting Vex';
@@ -1165,18 +1257,17 @@ function shopCounter() {
     else if (G.money >= ARMOR_PRICE) { G.money -= ARMOR_PRICE; G.armor = 100; flashMessage('ARMOR ON', '#3a7bff', 1.5); Sound.chime(); }
     else flashMessage('NOT ENOUGH CASH', '#ff2a6d', 1);
   }
-  const gun = next >= 0 ? `E: ${WEAPONS[next].name} $${WEAPONS[next].price}` : 'All guns owned';
-  return `${gun}  ·  Q: armor $${ARMOR_PRICE}`;
+  const gun = next >= 0 ? `${touch.on ? 'BUY GUN' : 'E'}: ${WEAPONS[next].name} $${WEAPONS[next].price}` : 'All guns owned';
+  return `${gun}  ·  ${touch.on ? 'ARMOR' : 'Q'}: armor $${ARMOR_PRICE}`;
 }
 
 function updateDriving(dt) {
   const car = G.inCar;
   ui.prompt.classList.add('hidden');
-  const throttle = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
-  const steer = (keys.KeyA ? 1 : 0) - (keys.KeyD ? 1 : 0);
+  const ax = axes(), throttle = ax.z, steer = -ax.x;
   const handbrake = keys.Space;
-  if (throttle > 0) car.speed += CFG.carAccel * dt * (car.speed < 0 ? 2 : 1);
-  else if (throttle < 0) car.speed -= (car.speed > 0.5 ? 40 : CFG.carAccel * 0.7) * dt;
+  if (throttle > 0.1) car.speed += CFG.carAccel * dt * throttle * (car.speed < 0 ? 2 : 1);
+  else if (throttle < -0.1) car.speed -= (car.speed > 0.5 ? 40 : CFG.carAccel * 0.7) * dt * -throttle;
   else car.speed *= 1 - 0.9 * dt;
   if (handbrake) car.speed *= 1 - 2.6 * dt;
   car.speed = clamp(car.speed, -CFG.carReverse, CFG.carMax);
@@ -1448,9 +1539,149 @@ function menuCamera() {
 }
 
 // =====================================================================
+// TOUCH CONTROLS (phones & tablets)
+// =====================================================================
+const touch = { on: false, joy: { id: null, ox: 0, oy: 0, x: 0, y: 0 }, lookId: null, lx: 0, ly: 0, fireId: null, fx: 0, fy: 0 };
+const JOY_R = 60;
+const tui = { root: $('touchUI'), base: $('joyBase'), knob: $('joyKnob'), fire: $('btnFire'), jump: $('btnJump'), car: $('btnCar'),
+  weapon: $('btnWeapon'), buy: $('btnBuy'), armor: $('btnArmor') };
+
+// keyboard + joystick combined into one analog direction (-1..1)
+function axes() {
+  let x = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0), z = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
+  if (touch.joy.id !== null) { x += touch.joy.x; z -= touch.joy.y; }
+  return { x: clamp(x, -1, 1), z: clamp(z, -1, 1) };
+}
+function enableTouch() {
+  if (touch.on) return;
+  touch.on = true; document.body.classList.add('touch');
+  document.querySelectorAll('.cta').forEach(c => { c.textContent = c.textContent.replace('CLICK', 'TAP'); });
+}
+if (COARSE) enableTouch();
+window.addEventListener('touchstart', enableTouch, { capture: true, passive: true });
+
+function placeJoy(bx, by, kx, ky) {
+  tui.base.style.left = bx + 'px'; tui.base.style.top = by + 'px';
+  tui.knob.style.left = kx + 'px'; tui.knob.style.top = ky + 'px';
+}
+function placeJoyIdle() { const x = 110, y = window.innerHeight - 105; placeJoy(x, y, x, y); tui.root.classList.add('idle'); }
+function resetTouch() {
+  touch.joy.id = null; touch.joy.x = touch.joy.y = 0; touch.lookId = null; touch.fireId = null;
+  keys.Space = false;
+  document.querySelectorAll('.tbtn.down').forEach(b => b.classList.remove('down'));
+  placeJoyIdle();
+}
+window.addEventListener('resize', () => { if (touch.joy.id === null) placeJoyIdle(); });
+
+function touchLook(dx, dy) {
+  yaw -= dx * 0.0055; pitch = clamp(pitch - dy * 0.0045, -0.55, 0.85);
+  if (dx || dy) G.lastMouse = G.time;
+}
+// left part of the screen = movement stick (appears under your thumb), the rest = look around
+$('touchZone').addEventListener('touchstart', e => {
+  e.preventDefault();
+  for (const t of e.changedTouches) {
+    if (t.clientX < window.innerWidth * 0.42 && touch.joy.id === null) {
+      touch.joy.id = t.identifier; touch.joy.ox = t.clientX; touch.joy.oy = t.clientY; touch.joy.x = touch.joy.y = 0;
+      placeJoy(t.clientX, t.clientY, t.clientX, t.clientY); tui.root.classList.remove('idle');
+    } else if (touch.lookId === null) { touch.lookId = t.identifier; touch.lx = t.clientX; touch.ly = t.clientY; }
+  }
+}, { passive: false });
+window.addEventListener('touchmove', e => {
+  if (!touch.on || G.state !== 'playing') return;
+  e.preventDefault();
+  for (const t of e.changedTouches) {
+    if (t.identifier === touch.joy.id) {
+      let dx = t.clientX - touch.joy.ox, dy = t.clientY - touch.joy.oy; const d = Math.hypot(dx, dy);
+      if (d > JOY_R) { dx *= JOY_R / d; dy *= JOY_R / d; }
+      touch.joy.x = dx / JOY_R; touch.joy.y = dy / JOY_R;
+      placeJoy(touch.joy.ox, touch.joy.oy, touch.joy.ox + dx, touch.joy.oy + dy);
+    } else if (t.identifier === touch.lookId) {
+      touchLook(t.clientX - touch.lx, t.clientY - touch.ly); touch.lx = t.clientX; touch.ly = t.clientY;
+    } else if (t.identifier === touch.fireId) {                 // slide on FIRE to aim while shooting
+      touchLook(t.clientX - touch.fx, t.clientY - touch.fy); touch.fx = t.clientX; touch.fy = t.clientY;
+    }
+  }
+}, { passive: false });
+function endTouch(e) {
+  for (const t of e.changedTouches) {
+    if (t.identifier === touch.joy.id) { touch.joy.id = null; touch.joy.x = touch.joy.y = 0; placeJoyIdle(); }
+    if (t.identifier === touch.lookId) touch.lookId = null;
+    if (t.identifier === touch.fireId) { touch.fireId = null; mouseDown = false; }
+  }
+}
+window.addEventListener('touchend', endTouch);
+window.addEventListener('touchcancel', endTouch);
+
+function touchButton(el, down, up) {
+  el.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); el.classList.add('down'); down(e.changedTouches[0]); }, { passive: false });
+  const end = e => { e.preventDefault(); el.classList.remove('down'); if (up) up(); };   // preventDefault: no ghost click afterwards
+  el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+}
+touchButton(tui.fire, t => { touch.fireId = t.identifier; touch.fx = t.clientX; touch.fy = t.clientY; mouseDown = true; clicked = true; clickBuffer = 0.25; }, () => { mouseDown = false; });
+touchButton(tui.jump, () => { keys.Space = true; }, () => { keys.Space = false; });
+touchButton(tui.car, () => pressed.add('KeyF'));
+touchButton($('btnReload'), () => pressed.add('KeyR'));
+touchButton(tui.weapon, () => cycleWeapon(1));
+touchButton(tui.buy, () => pressed.add('KeyE'));
+touchButton(tui.armor, () => pressed.add('KeyQ'));
+touchButton($('btnPause'), () => setState('paused'));
+
+let tuiKey = '';
+function updateTouchUI() {
+  const atShop = !G.inCar && dist2D(player.pos, SHOP) < 3.5;
+  const carReady = G.inCar ? Math.abs(G.inCar.speed) < 9 : !!nearestCar(3.8);
+  const W = WEAPONS[G.weapon];
+  const key = [atShop, carReady, !!G.inCar, G.weapon, G.mags[G.weapon], G.reloading > 0].join('|');
+  if (key === tuiKey) return;
+  tuiKey = key;
+  tui.buy.classList.toggle('hidden', !atShop); tui.armor.classList.toggle('hidden', !atShop);
+  tui.car.classList.toggle('ready', carReady); tui.car.textContent = G.inCar ? 'EXIT' : 'CAR';
+  tui.jump.textContent = G.inCar ? 'BRAKE' : 'JUMP';
+  tui.weapon.innerHTML = `${W.name}<small>${G.reloading > 0 ? '...' : G.mags[G.weapon]}</small>`;
+}
+
+function goFullscreen() {
+  const el = document.documentElement;
+  if (document.fullscreenElement || !el.requestFullscreen) return;
+  el.requestFullscreen({ navigationUI: 'hide' }).then(() => {
+    try { const p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+  }).catch(() => {});
+}
+// switching apps on a phone pauses the game
+document.addEventListener('visibilitychange', () => { if (document.hidden && G.state === 'playing') setState('paused'); });
+
+// =====================================================================
+// GRAPHICS QUALITY & SOUND SETTINGS
+// =====================================================================
+const QUALITY = { HIGH: { pr: 1.5, bloom: true, rain: 1800 }, MEDIUM: { pr: 1, bloom: true, rain: 1000 }, LOW: { pr: 0.75, bloom: false, rain: 500 } };
+const QNAMES = Object.keys(QUALITY);
+let quality = (() => { try { const q = localStorage.getItem('ns-quality'); if (QUALITY[q]) return q; } catch (_) {} return COARSE ? 'MEDIUM' : 'HIGH'; })();
+function applyQuality(q, announce = false) {
+  quality = q; const Q = QUALITY[q];
+  const pr = Math.min(window.devicePixelRatio || 1, Q.pr);
+  renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
+  bloomPass.enabled = Q.bloom;
+  rainGeo.setDrawRange(0, Q.rain * 2);
+  try { localStorage.setItem('ns-quality', q); } catch (_) {}
+  document.querySelectorAll('.gfxBtn').forEach(b => { b.textContent = 'Graphics: ' + q; });
+  if (announce) flashMessage('GRAPHICS: ' + q, '#cfd6ff', 1.2);
+}
+function cycleQuality() { applyQuality(QNAMES[(QNAMES.indexOf(quality) + 1) % QNAMES.length], true); }
+let soundMuted = false;
+function toggleSound() {
+  soundMuted = Sound.toggle();
+  document.querySelectorAll('.sndBtn').forEach(b => { b.textContent = 'Sound: ' + (soundMuted ? 'OFF' : 'ON'); });
+  flashMessage(soundMuted ? 'SOUND OFF' : 'SOUND ON', '#cfd6ff', 1);
+}
+document.querySelectorAll('.gfxBtn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); cycleQuality(); }));
+document.querySelectorAll('.sndBtn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); Sound.init(); toggleSound(); }));
+
+// =====================================================================
 // MAIN LOOP
 // =====================================================================
 setupWorld();
+applyQuality(quality);
 setState('menu');
 let lastFrame = performance.now();
 function frame(now = performance.now()) {
@@ -1458,7 +1689,8 @@ function frame(now = performance.now()) {
   const dt = Math.min((now - lastFrame) / 1000, 0.05); lastFrame = now;
   if (G.state === 'playing') {
     G.time += dt;
-    if (pressed.has('KeyM')) flashMessage(Sound.toggle() ? 'SOUND OFF' : 'SOUND ON', '#cfd6ff', 1);
+    if (pressed.has('KeyM')) toggleSound();
+    if (pressed.has('KeyG')) cycleQuality();
     updatePlayer(dt);
     updateCars(dt);
     updateNpcs(dt);
@@ -1476,6 +1708,7 @@ function frame(now = performance.now()) {
   updateEffects(dt);
   updateRain(dt);
   if (G.state !== 'menu') { updateHud(dt); drawMinimap(); }
+  if (touch.on && G.state === 'playing') updateTouchUI();
   pressed.clear(); clicked = false;
   composer.render();
 }
@@ -1485,7 +1718,7 @@ frame();
 function simulate(seconds) { for (let t = 0; t < seconds && G.state === 'playing'; t += 0.05) { G.time += 0.05; updatePlayer(0.05); updateCars(0.05); updateNpcs(0.05); updateWanted(0.05); updateMission(0.05); pressed.clear(); } }
 
 // handy for testing in the browser console
-window.NS = { G, M, player, npcs, cars, GANGS, MISSIONS, setState, killNpc, spawnPoliceCar, explodeCar, startMission, simulate, camera, get yaw() { return yaw; }, get pitch() { return pitch; } };
+window.NS = { G, M, player, npcs, cars, GANGS, MISSIONS, setState, killNpc, spawnPoliceCar, explodeCar, startMission, simulate, touch, applyQuality, camera, get yaw() { return yaw; }, get pitch() { return pitch; } };
 </script>
 </body>
 </html>

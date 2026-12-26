@@ -1,11 +1,28 @@
-# Neon Syndicate (browser prototype v2)
+# Neon Syndicate (browser prototype v3)
 
 An original open-world neon city action game. Vantage City is run by three gangs; take their turf.
 
 ## How to play
 1. Download `index.html` (or the whole repo) to your laptop.
 2. Double-click `index.html` to open it in Chrome or Edge (internet needed the first time: it loads the 3D library).
-3. Click to play. Keyboard and mouse only (no phone controls yet).
+3. Click to play with keyboard and mouse, or tap to play on a phone or tablet (see below).
+
+### On a phone or tablet
+Open the game's link in Chrome (Android) or Safari (iPhone), turn the phone sideways and tap to play.
+Touch controls appear automatically:
+
+| Control | Action |
+|---|---|
+| Left thumb (anywhere on the left side) | Move / drive. Push all the way to sprint |
+| Right thumb (drag on the right side) | Look around and aim |
+| FIRE | Shoot. Slide your thumb on it to aim while shooting |
+| CAR / EXIT | Steal a car / get out (glows yellow when you can) |
+| JUMP / BRAKE | Jump on foot, handbrake in a car |
+| RELOAD | Reload |
+| Gun button | Switch weapon (also shows your ammo) |
+| BUY GUN / ARMOR | Appear when you stand in the gun shop |
+| II | Pause, change graphics, sound on/off |
+
 
 | Key | Action |
 |---|---|
@@ -20,11 +37,18 @@ An original open-world neon city action game. Vantage City is run by three gangs
 | E | Buy the next gun at the gun shop |
 | Q | Buy armor at the gun shop |
 | M | Sound on / off |
+| G | Graphics quality (High / Medium / Low) |
 | Esc | Pause |
 
 ## Goal
 Wipe out all three gangs (Pink Vipers, Green Jackals, Orange Wraiths) to take over Vantage City.
 Each turf you clear pays $1,000; gang members drop cash.
+
+## New in v3
+- **Phone and tablet controls**: an on-screen stick, buttons and drag-to-look. Opens fullscreen in landscape.
+- **Graphics setting** (High / Medium / Low): pick Low if the game is choppy on your phone or laptop. Your choice is remembered.
+- Phones start on Medium graphics with fewer people on the streets, so the game runs faster.
+- The game pauses when you switch to another app.
 
 ## New in v2
 - **Story missions** from **Vex** (yellow beam near the start):
@@ -44,6 +68,6 @@ Each turf you clear pays $1,000; gang members drop cash.
 - If you die you respawn at the hospital, pay 10% of your cash, and fail any active mission.
 
 ## Next versions (ideas)
-- v3: phone/touch controls, a phone menu, a save game
+- A save game, an in-game phone menu
 - More missions and a battle-royale mode
 - Then the full rebuild in Unreal Engine 5
